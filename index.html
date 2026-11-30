@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto Mixteca · La lámina perdida</title>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca"><span class="logo">◆</span> Reto Mixteca <small>La lámina perdida</small> <small id="version" class="version"></small></div>
+  <div class="acciones">
+    <button id="btn-registro" class="sec" title="Registro de eventos para documentar las pruebas">Registro de prueba</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Pantalla de inicio (INT-001) -->
+  <section id="inicio" class="pantalla activa">
+    <h1>Reto Mixteca</h1>
+    <p class="sub">La lámina perdida</p>
+    <p class="mision" id="txt-mision"></p>
+    <div class="botones">
+      <button id="btn-continuar" class="pri">Continuar</button>
+      <button id="btn-nueva">Nueva partida</button>
+    </div>
+    <p id="txt-avance" class="avance"></p>
+    <div id="recorrido" class="recorrido" aria-label="Recorrido"></div>
+    <p class="aviso-guardado">Tu avance se guarda en este navegador al completar cada nivel y al pedir cada pista. Se conserva solo en este equipo y navegador, mientras haya espacio disponible, y se pierde si borras los datos del navegador. Al continuar, el nivel no terminado empieza desde su inicio.</p>
+    <p class="aviso-ficcion" id="txt-aviso"></p>
+  </section>
+
+  <!-- Nivel: exploración (RF-001) -->
+  <section id="nivel" class="pantalla">
+    <div class="hud">
+      <strong id="hud-nivel"></strong>
+      <span id="hud-piezas"></span>
+      <span id="hud-pistas"></span>
+      <span id="hud-total"></span>
+      <button id="btn-pistas" class="sec">Pistas</button>
+      <button id="btn-menu" class="sec">Menú</button>
+    </div>
+    <canvas id="lienzo" width="960" height="560" tabindex="0" aria-label="Escenario del nivel"></canvas>
+    <div id="mensaje" class="mensaje" role="status"></div>
+    <p class="ayuda">Flechas o W A S D para moverte · E o clic para examinar · H para pistas</p>
+  </section>
+
+  <!-- Pantalla final: cierre narrativo, sin puntos (RN-009) -->
+  <section id="final" class="pantalla">
+    <h1>¡Reuniste los tres fragmentos!</h1>
+    <div class="lamina" id="lamina"></div>
+    <p class="cierre">La lámina se reconstruye. Este es el cierre de la historia: no otorga puntos adicionales.</p>
+    <table class="tabla" id="tabla-final"></table>
+    <ul class="logros" id="lista-logros"></ul>
+    <p class="aviso-ficcion" id="txt-aviso-final"></p>
+    <button id="btn-volver" class="pri">Volver al inicio</button>
+  </section>
+</main>
+
+<!-- Acertijo (RF-002, RF-003, RF-004) -->
+<div id="acertijo" class="capa" hidden>
+  <div class="panel ancho">
+    <h2 id="ac-titulo">Acertijo</h2>
+    <p id="ac-enunciado"></p>
+    <div class="tablero"><svg id="ac-ruta" class="ruta"></svg><div id="ac-casillas" class="casillas"></div></div>
+    <h3>Tus piezas <small>(elige una y luego una casilla)</small></h3>
+    <div id="ac-piezas" class="piezas"></div>
+    <div id="ac-retro" class="retro" role="status"></div>
+    <div class="botones">
+      <button id="ac-comprobar" class="pri">Comprobar</button>
+      <button id="ac-pista">Pedir pista</button>
+      <button id="ac-cerrar" class="sec">Volver a explorar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pistas -->
+<div id="pistas" class="capa" hidden>
+  <div class="panel">
+    <h2>Pistas del acertijo</h2>
+    <p class="nota">Hay 3 pistas por acertijo. Cada pista nueva descuenta 10 puntos de este nivel; volver a verla no descuenta.</p>
+    <ol id="lista-pistas"></ol>
+    <div class="botones">
+      <button id="pi-pedir" class="pri">Pedir pista nueva (−10)</button>
+      <button id="pi-cerrar" class="sec">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Diálogos (ERR-002, ERR-003, ERR-007, ERR-008, fin de nivel) -->
+<div id="dialogo" class="capa" hidden>
+  <div class="panel">
+    <h2 id="dl-titulo"></h2>
+    <p id="dl-texto"></p>
+    <div class="botones" id="dl-botones"></div>
+  </div>
+</div>
+
+<!-- Registro de prueba -->
+<div id="registro" class="capa" hidden>
+  <div class="panel ancho">
+    <h2>Registro de prueba</h2>
+    <p class="nota">Eventos guardados en este navegador para documentar las pruebas (por ejemplo, CA/CP-021).</p>
+    <div class="registro-tabla"><table class="tabla" id="tabla-registro"></table></div>
+    <h3>Progreso guardado</h3>
+    <pre id="registro-estado"></pre>
+    <div class="botones">
+      <button id="rg-descargar" class="pri">Descargar registro</button>
+      <button id="rg-borrar">Borrar registro</button>
+      <button id="rg-cerrar" class="sec">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/contenido.js"></script>
+<script src="js/reglas.js"></script>
+<script src="js/guardado.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>
