@@ -1,0 +1,50 @@
+Reto Mixteca · Registro de prueba
+Versión: juego 0.1.1 · contenido 1.0
+Generado: 29/11/2026, 9:56:47 p.m.
+Navegador: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+
+29/11/2026, 9:54:56 p.m.	partida_nueva	juego 0.1.1 · contenido 1.0
+29/11/2026, 9:55:51 p.m.	partida_nueva	juego 0.1.1 · contenido 1.0
+29/11/2026, 9:55:58 p.m.	pista_solicitada	n1: pista 1, −10; pistas usadas 1; puntaje posible 90; guardado
+29/11/2026, 9:56:04 p.m.	carga_pagina	juego 0.1.1 · contenido 1.0; avance encontrado: 0 de 3 niveles completados · 0 puntos · en curso: Nivel 1 · Apoala (1 pista usada)
+29/11/2026, 9:56:08 p.m.	continuar	n1 desde su inicio; pistas conservadas: 1
+29/11/2026, 9:56:14 p.m.	pieza_recogida	n1: e1 (1/4)
+29/11/2026, 9:56:16 p.m.	pieza_recogida	n1: e3 (2/4)
+29/11/2026, 9:56:19 p.m.	pieza_recogida	n1: e2 (3/4)
+29/11/2026, 9:56:20 p.m.	pieza_recogida	n1: e4 (4/4)
+29/11/2026, 9:56:23 p.m.	acertijo_abierto	n1
+29/11/2026, 9:56:36 p.m.	nivel_resuelto	n1: 90 puntos (1 pistas); total 90
+29/11/2026, 9:56:36 p.m.	fragmento_obtenido	n1: Fragmento 1: el árbol de origen; guardado en el progreso
+
+Progreso guardado:
+{
+  "versionContenido": "1.0",
+  "creado": "2026-11-30T03:55:51.242Z",
+  "niveles": {
+    "n1": {
+      "completado": true,
+      "puntos": 90,
+      "pistasUsadas": 1,
+      "fragmento": true
+    },
+    "n2": {
+      "completado": false,
+      "puntos": 0,
+      "pistasUsadas": 0,
+      "fragmento": false
+    },
+    "n3": {
+      "completado": false,
+      "puntos": 0,
+      "pistasUsadas": 0,
+      "fragmento": false
+    }
+  },
+  "enCurso": {
+    "nivel": "n2",
+    "pistasVistas": []
+  },
+  "logros": [
+    "a"
+  ]
+}
