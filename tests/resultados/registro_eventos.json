@@ -1,202 +1,202 @@
 [
   {
-    "hora": "2026-11-29T23:21:23.796Z",
+    "hora": "2026-12-07T08:39:12.131Z",
     "evento": "carga_pagina",
-    "detalle": "juego 0.1.1 · contenido 1.0; sin avance guardado (vacio)"
+    "detalle": "juego 0.2.0 · contenido 1.1; sin avance guardado (vacio)"
   },
   {
-    "hora": "2026-11-29T23:21:23.914Z",
+    "hora": "2026-12-07T08:39:12.220Z",
     "evento": "nivel_bloqueado",
     "detalle": "ERR-002"
   },
   {
-    "hora": "2026-11-29T23:21:23.994Z",
+    "hora": "2026-12-07T08:39:12.292Z",
     "evento": "partida_nueva",
-    "detalle": "juego 0.1.1 · contenido 1.0"
+    "detalle": "juego 0.2.0 · contenido 1.1"
   },
   {
-    "hora": "2026-11-29T23:21:24.631Z",
+    "hora": "2026-12-07T08:39:13.026Z",
     "evento": "pieza_recogida",
     "detalle": "n1: e1 (1/4)"
   },
   {
-    "hora": "2026-11-29T23:21:24.768Z",
+    "hora": "2026-12-07T08:39:13.144Z",
     "evento": "pista_solicitada",
     "detalle": "n1: pista 1, −10; pistas usadas 1; puntaje posible 90; guardado"
   },
   {
-    "hora": "2026-11-29T23:21:24.965Z",
+    "hora": "2026-12-07T08:39:13.347Z",
     "evento": "pistas_revisadas",
     "detalle": "n1: sin descuento (RN-006)"
   },
   {
-    "hora": "2026-11-29T23:21:25.135Z",
+    "hora": "2026-12-07T08:39:13.485Z",
     "evento": "carga_pagina",
-    "detalle": "juego 0.1.1 · contenido 1.0; avance encontrado: 0 de 3 niveles completados · 0 puntos · en curso: Nivel 1 · Apoala (1 pista usada)"
+    "detalle": "juego 0.2.0 · contenido 1.1; avance encontrado: 0 de 3 niveles completados · 0 puntos · en curso: Nivel 1 · Apoala (1 pista usada)"
   },
   {
-    "hora": "2026-11-29T23:21:25.247Z",
+    "hora": "2026-12-07T08:39:13.609Z",
     "evento": "continuar",
     "detalle": "n1 desde su inicio; pistas conservadas: 1"
   },
   {
-    "hora": "2026-11-29T23:21:25.391Z",
+    "hora": "2026-12-07T08:39:13.788Z",
     "evento": "pieza_recogida",
     "detalle": "n1: e1 (1/4)"
   },
   {
-    "hora": "2026-11-29T23:21:25.524Z",
+    "hora": "2026-12-07T08:39:13.943Z",
     "evento": "pieza_recogida",
     "detalle": "n1: e2 (2/4)"
   },
   {
-    "hora": "2026-11-29T23:21:25.658Z",
+    "hora": "2026-12-07T08:39:14.083Z",
     "evento": "pieza_recogida",
     "detalle": "n1: e3 (3/4)"
   },
   {
-    "hora": "2026-11-29T23:21:25.791Z",
+    "hora": "2026-12-07T08:39:14.237Z",
     "evento": "acertijo_sin_piezas",
     "detalle": "n1: faltan 1"
   },
   {
-    "hora": "2026-11-29T23:21:25.931Z",
+    "hora": "2026-12-07T08:39:14.390Z",
     "evento": "pieza_recogida",
     "detalle": "n1: e4 (4/4)"
   },
   {
-    "hora": "2026-11-29T23:21:26.063Z",
+    "hora": "2026-12-07T08:39:14.540Z",
     "evento": "acertijo_abierto",
     "detalle": "n1"
   },
   {
-    "hora": "2026-11-29T23:21:26.612Z",
+    "hora": "2026-12-07T08:39:14.942Z",
     "evento": "respuesta_incorrecta",
     "detalle": "n1: 2/4 en su lugar; sin descuento (RN-007)"
   },
   {
-    "hora": "2026-11-29T23:21:27.263Z",
+    "hora": "2026-12-07T08:39:15.559Z",
     "evento": "nivel_resuelto",
     "detalle": "n1: 90 puntos (1 pistas); total 90"
   },
   {
-    "hora": "2026-11-29T23:21:27.263Z",
+    "hora": "2026-12-07T08:39:15.559Z",
     "evento": "fragmento_obtenido",
     "detalle": "n1: Fragmento 1: el árbol de origen; guardado en el progreso"
   },
   {
-    "hora": "2026-11-29T23:21:28.147Z",
+    "hora": "2026-12-07T08:39:16.461Z",
     "evento": "carga_pagina",
-    "detalle": "juego 0.1.1 · contenido 1.0; avance encontrado: 1 de 3 niveles completados · 90 puntos · en curso: Nivel 2 · Tilantongo (0 pistas usadas)"
+    "detalle": "juego 0.2.0 · contenido 1.1; avance encontrado: 1 de 3 niveles completados · 90 puntos · en curso: Nivel 2 · Tilantongo (0 pistas usadas)"
   },
   {
-    "hora": "2026-11-29T23:21:28.211Z",
+    "hora": "2026-12-07T08:39:16.535Z",
     "evento": "nivel_completado_reintento",
     "detalle": "n1: sin puntos adicionales"
   },
   {
-    "hora": "2026-11-29T23:21:28.393Z",
+    "hora": "2026-12-07T08:39:16.744Z",
     "evento": "partida_nueva_cancelada",
     "detalle": "se conserva el avance"
   },
   {
-    "hora": "2026-11-29T23:21:28.424Z",
+    "hora": "2026-12-07T08:39:16.774Z",
     "evento": "continuar",
     "detalle": "n2 desde su inicio; pistas conservadas: 0"
   },
   {
-    "hora": "2026-11-29T23:21:28.514Z",
+    "hora": "2026-12-07T08:39:16.874Z",
     "evento": "pieza_recogida",
     "detalle": "n2: g8venado (1/3)"
   },
   {
-    "hora": "2026-11-29T23:21:28.643Z",
+    "hora": "2026-12-07T08:39:17.018Z",
     "evento": "pieza_recogida",
     "detalle": "n2: g5lagarto (2/3)"
   },
   {
-    "hora": "2026-11-29T23:21:28.738Z",
+    "hora": "2026-12-07T08:39:17.138Z",
     "evento": "carga_pagina",
-    "detalle": "juego 0.1.1 · contenido 1.0; avance encontrado: 1 de 3 niveles completados · 90 puntos · en curso: Nivel 2 · Tilantongo (0 pistas usadas)"
+    "detalle": "juego 0.2.0 · contenido 1.1; avance encontrado: 1 de 3 niveles completados · 90 puntos · en curso: Nivel 2 · Tilantongo (0 pistas usadas)"
   },
   {
-    "hora": "2026-11-29T23:21:28.795Z",
+    "hora": "2026-12-07T08:39:17.193Z",
     "evento": "continuar",
     "detalle": "n2 desde su inicio; pistas conservadas: 0"
   },
   {
-    "hora": "2026-11-29T23:21:28.878Z",
+    "hora": "2026-12-07T08:39:17.281Z",
     "evento": "pieza_recogida",
     "detalle": "n2: g8venado (1/3)"
   },
   {
-    "hora": "2026-11-29T23:21:29.009Z",
+    "hora": "2026-12-07T08:39:17.433Z",
     "evento": "pieza_recogida",
     "detalle": "n2: g5lagarto (2/3)"
   },
   {
-    "hora": "2026-11-29T23:21:29.142Z",
+    "hora": "2026-12-07T08:39:17.572Z",
     "evento": "pieza_recogida",
     "detalle": "n2: g11agua (3/3)"
   },
   {
-    "hora": "2026-11-29T23:21:29.273Z",
+    "hora": "2026-12-07T08:39:17.713Z",
     "evento": "acertijo_abierto",
     "detalle": "n2"
   },
   {
-    "hora": "2026-11-29T23:21:29.699Z",
+    "hora": "2026-12-07T08:39:18.179Z",
     "evento": "nivel_resuelto",
     "detalle": "n2: 100 puntos (0 pistas); total 190"
   },
   {
-    "hora": "2026-11-29T23:21:29.699Z",
+    "hora": "2026-12-07T08:39:18.179Z",
     "evento": "fragmento_obtenido",
     "detalle": "n2: Fragmento 2: la genealogía; guardado en el progreso"
   },
   {
-    "hora": "2026-11-29T23:21:30.622Z",
+    "hora": "2026-12-07T08:39:19.141Z",
     "evento": "pieza_recogida",
     "detalle": "n3: i1 (1/3)"
   },
   {
-    "hora": "2026-11-29T23:21:30.757Z",
+    "hora": "2026-12-07T08:39:19.292Z",
     "evento": "pieza_recogida",
     "detalle": "n3: i2 (2/3)"
   },
   {
-    "hora": "2026-11-29T23:21:30.891Z",
+    "hora": "2026-12-07T08:39:19.446Z",
     "evento": "pieza_recogida",
     "detalle": "n3: i3 (3/3)"
   },
   {
-    "hora": "2026-11-29T23:21:31.020Z",
+    "hora": "2026-12-07T08:39:19.603Z",
     "evento": "acertijo_abierto",
     "detalle": "n3"
   },
   {
-    "hora": "2026-11-29T23:21:31.360Z",
+    "hora": "2026-12-07T08:39:19.908Z",
     "evento": "nivel_resuelto",
     "detalle": "n3: 100 puntos (0 pistas); total 290"
   },
   {
-    "hora": "2026-11-29T23:21:31.361Z",
+    "hora": "2026-12-07T08:39:19.908Z",
     "evento": "fragmento_obtenido",
     "detalle": "n3: Fragmento 3: la inscripción del convento; guardado en el progreso"
   },
   {
-    "hora": "2026-11-29T23:21:32.244Z",
+    "hora": "2026-12-07T08:39:20.826Z",
     "evento": "final",
     "detalle": "lámina reconstruida sin puntos adicionales; total 290; logros a,b,c"
   },
   {
-    "hora": "2026-11-29T23:21:33.634Z",
+    "hora": "2026-12-07T08:39:22.209Z",
     "evento": "carga_pagina",
-    "detalle": "juego 0.1.1 · contenido 1.0; avance encontrado: 3 de 3 niveles completados · 290 puntos · en curso: Nivel 2 · Tilantongo (0 pistas usadas)"
+    "detalle": "juego 0.2.0 · contenido 1.1; avance encontrado: 3 de 3 niveles completados · 290 puntos · en curso: Nivel 2 · Tilantongo (0 pistas usadas)"
   },
   {
-    "hora": "2026-11-29T23:21:33.693Z",
+    "hora": "2026-12-07T08:39:22.258Z",
     "evento": "partida_incompatible",
-    "detalle": "guardada 0.9 / publicada 1.0"
+    "detalle": "guardada 0.9 / publicada 1.1"
   }
 ]

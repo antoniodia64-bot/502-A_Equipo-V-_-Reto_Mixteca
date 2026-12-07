@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Editor de contenido · Reto Mixteca (herramienta interna)</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <style>
+    .ed { max-width: 1100px; margin: 0 auto; padding: 12px 16px 40px; }
+    .ed-aviso { background: #fff1b8; border: 1px solid #e2b33c; border-radius: 6px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+    .ed-acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; position: sticky; top: 0; z-index: 5; background: var(--fondo); padding: 8px 0; border-bottom: 1px solid #ddd; }
+    .ed-acciones .estado { font-size: 13px; color: var(--gris); margin-left: auto; }
+    .ed-resultado { margin: 12px 0; border-radius: 6px; padding: 10px 14px; font-size: 14px; }
+    .ed-resultado[hidden] { display: none; }
+    .ed-resultado.bien { background: #e6f4ea; border: 1px solid #1d7a3a; color: #1d5a2e; }
+    .ed-resultado.mal { background: #fdecea; border: 1px solid var(--rojo); color: #7a1d14; }
+    .ed-resultado ul { margin: 6px 0 0; padding-left: 20px; }
+    .ed-resultado li { margin: 4px 0; }
+    .ed-resultado a { color: inherit; }
+    .ed-pestanas { display: flex; gap: 4px; margin-top: 14px; border-bottom: 2px solid var(--terracota); }
+    .ed-pestanas button { border-radius: 6px 6px 0 0; border-bottom: 0; }
+    .ed-pestanas button[aria-selected="true"] { background: var(--terracota); color: #fff; }
+    .ed-panel { background: #fff; border: 1px solid #ddd; border-top: 0; padding: 12px 16px; }
+    .ed-panel[hidden] { display: none; }
+    .ed fieldset { border: 1px solid #ddd; border-radius: 6px; margin: 12px 0; padding: 8px 12px 12px; }
+    .ed legend { font-weight: 600; color: var(--terracota); padding: 0 4px; }
+    .ed label { display: block; font-size: 13px; margin: 8px 0 2px; color: #444; }
+    .ed input[type=text], .ed textarea, .ed select { font: inherit; font-size: 14px; width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1px solid #bbb; border-radius: 4px; background: #fff; }
+    .ed input[type=number] { font: inherit; font-size: 14px; width: 80px; padding: 5px 7px; border: 1px solid #bbb; border-radius: 4px; }
+    .ed textarea { min-height: 52px; resize: vertical; }
+    .ed table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .ed th { text-align: left; font-weight: 600; color: #444; padding: 4px; border-bottom: 1px solid #ddd; }
+    .ed td { padding: 4px; vertical-align: top; }
+    .ed td button { padding: 4px 8px; }
+    .ed .invalido { border-color: var(--rojo) !important; background: #fdecea !important; }
+    .ed .fila-casilla { display: grid; grid-template-columns: 90px 1fr 1fr; gap: 8px; align-items: center; margin: 4px 0; }
+    .ed .pequena { font-size: 12px; color: var(--gris); }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <span class="marca"><span class="logo">◆</span> Editor de contenido <small>Reto Mixteca · herramienta interna</small></span>
+  </header>
+
+  <main class="ed">
+    <p class="ed-aviso">
+      Herramienta interna del equipo (RF-009). <strong>No forma parte del juego publicado.</strong>
+      Edita una copia de <code>js/contenido.js</code>: el juego no cambia hasta que el equipo reemplaza ese archivo por el exportado y lo publica.
+    </p>
+
+    <div class="ed-acciones">
+      <button id="ed-validar" class="pri">Validar y guardar</button>
+      <button id="ed-exportar">Exportar contenido</button>
+      <button id="ed-descartar" class="sec">Descartar cambios sin guardar</button>
+      <span class="estado" id="ed-estado"></span>
+    </div>
+
+    <div id="ed-resultado" class="ed-resultado" role="status" aria-live="polite" hidden></div>
+
+    <nav class="ed-pestanas" id="ed-pestanas" role="tablist"></nav>
+    <div id="ed-paneles"></div>
+  </main>
+
+  <script src="../js/contenido.js"></script>
+  <script src="../js/validacion.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

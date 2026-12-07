@@ -5,7 +5,7 @@ y otras pruebas del SRS. Guarda capturas y un resumen en tests/resultados/.
 El apoyo RetoMixteca.prueba.irA solo coloca al aprendiz junto a un objeto;
 recoger, abrir el códice, pedir pistas, colocar piezas y comprobar se hacen con teclas y clics reales.
 """
-import functools, http.server, json, pathlib, sys, threading
+import functools, http.server, json, pathlib, re, sys, threading
 from playwright.sync_api import sync_playwright
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -80,7 +80,12 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.clear()")
     pg.reload()
 
-    registrar("versión", "El juego muestra su versión", "0.1.1" in pg.inner_text("#version"), pg.inner_text("#version"))
+    # La versión en pantalla tiene la forma «v0.x.y · contenido x.y» y sus números son los de RetoMixteca.version
+    # («juego 0.x.y · contenido x.y»), en lugar de comparar con una versión fija.
+    vista, api = pg.inner_text("#version"), pg.evaluate("RetoMixteca.version")
+    m_vista = re.fullmatch(r"v(0\.\d+\.\d+) · contenido (\d+\.\d+)", vista)
+    m_api = re.fullmatch(r"juego (0\.\d+\.\d+) · contenido (\d+\.\d+)", api)
+    registrar("versión", "El juego muestra su versión", bool(m_vista and m_api and m_vista.groups() == m_api.groups()), vista)
 
     # CA/CP-007: nivel bloqueado en partida nueva
     pg.click('#recorrido [data-nivel="n2"]')

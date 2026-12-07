@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var VERSION_JUEGO = "0.1.1";
+  var VERSION_JUEGO = "0.2.0";
   var C = window.CONTENIDO, R = window.Reglas, G = window.Guardado;
   var VERSION = "juego " + VERSION_JUEGO + " · contenido " + C.version;
   var IDS = C.niveles.map(function (n) { return n.id; });

@@ -8,7 +8,7 @@
  * Todos los textos son provisionales hasta la revisión del cliente (PEN-005).
  */
 var CONTENIDO = {
-  version: "1.0",
+  version: "1.1",
   titulo: "Reto Mixteca",
   subtitulo: "La lámina perdida",
   aviso: "La lámina y el aprendiz son una recreación ficticia creada para el juego; no son un documento histórico. Apoala, Tilantongo y Yanhuitlán son lugares reales. Textos en revisión (PEN-005).",
@@ -36,9 +36,11 @@ var CONTENIDO = {
         { x: 90, y: 330, texto: "Los códices mixtecos se pintaban en tiras dobladas como biombo y no se leen de izquierda a derecha: se sigue la línea roja, que sube y baja en zigzag.", tipo: "hecho" },
         { x: 560, y: 110, texto: "La tradición mixteca sitúa en Apoala el origen de los linajes.", tipo: "hecho" }
       ],
+      recursos: [],
       altar: { x: 480, y: 150 },
       acertijo: {
         enunciado: "Coloca las cuatro escenas en el orden en que se lee la lámina: sigue la línea roja.",
+        dificultad: "baja",
         casillas: [
           { x: 0, y: 0, etiqueta: "" }, { x: 0, y: 1, etiqueta: "" },
           { x: 1, y: 1, etiqueta: "" }, { x: 1, y: 0, etiqueta: "" }
@@ -76,9 +78,11 @@ var CONTENIDO = {
         { x: 870, y: 320, texto: "Su padre llevaba el signo del lagarto.", tipo: "hecho" },
         { x: 360, y: 400, texto: "Su madre llevaba el número once.", tipo: "hecho" }
       ],
+      recursos: [],
       altar: { x: 600, y: 150 },
       acertijo: {
         enunciado: "Asigna a cada personaje de la genealogía su nombre calendario.",
+        dificultad: "media",
         casillas: [
           { x: 0, y: 0, etiqueta: "El señor de Tilantongo" },
           { x: 1, y: 0, etiqueta: "Su padre" },
@@ -115,9 +119,11 @@ var CONTENIDO = {
         { x: 640, y: 270, texto: "El templo se construyó después, en el mismo siglo, donde antes gobernaba un señorío.", tipo: "hecho" },
         { x: 860, y: 470, texto: "Esta inscripción también se lee siguiendo la línea roja, como los códices.", tipo: "ficcion" }
       ],
+      recursos: [],
       altar: { x: 480, y: 200 },
       acertijo: {
         enunciado: "Descifra la inscripción: coloca las tres partes en orden siguiendo la línea roja.",
+        dificultad: "alta",
         casillas: [
           { x: 0, y: 0, etiqueta: "" }, { x: 1, y: 1, etiqueta: "" }, { x: 2, y: 0, etiqueta: "" }
         ],

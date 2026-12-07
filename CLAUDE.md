@@ -13,7 +13,7 @@ Tres niveles consecutivos: n1 Apoala, n2 Tilantongo, n3 Yanhuitlán. En cada uno
 y resuelve un acertijo para obtener un fragmento de una misma lámina. La pantalla final reúne los 3 fragmentos y
 reconstruye la lámina (recreación ficticia, se avisa en pantalla).
 
-Versión actual: **juego 0.1.1 · contenido 1.0**. Publicado en GitHub Pages:
+Versión actual: **juego 0.2.0 · contenido 1.1**. Publicado en GitHub Pages:
 https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 
 ## Decisión técnica (CAM-017, aprobada por el cliente en FUE-017)
@@ -27,13 +27,19 @@ https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 | Archivo | Responsabilidad |
 |---|---|
 | `index.html`, `css/estilo.css` | Pantallas e interfaz (tema terracota) |
-| `js/contenido.js` | Archivo de contenido con versión `mayor.menor`: niveles, piezas, acertijos, 3 pistas por acertijo, fragmentos, tipo de contenido (hecho / adaptación / ficción) |
+| `js/contenido.js` | Archivo de contenido con versión `mayor.menor`: niveles, piezas, acertijos (con `dificultad` baja/media/alta, solo informativa), 3 pistas por acertijo, `recursos` por nivel, fragmentos, tipo de contenido (hecho / adaptación / ficción) |
 | `js/reglas.js` | Reglas puras, sin navegador (objeto `Reglas`): puntaje, pistas, logros, total, evaluar respuesta, compatibilidad de versión |
+| `js/validacion.js` | Validación pura del contenido (objeto `Validacion`): RN-004, ERR-005, ERR-006 y versión siguiente (SRS 3.9). La usan el editor y las pruebas |
 | `js/guardado.js` | `localStorage` (`retoMixteca.progreso`) y registro de eventos (`retoMixteca.registro`, máx. 500) |
 | `js/juego.js` | Exploración, acertijos, pistas, fin de nivel, final, registro de prueba descargable. `VERSION_JUEGO` está aquí |
+| `editor/` | Editor de contenido (RF-009): `index.html` y `editor.js`. Herramienta **interna**, sin enlace desde el juego; `_config.yml` la excluye de GitHub Pages. API de prueba: `window.EditorMixteca` |
+| `_config.yml` | GitHub Pages (Jekyll): `exclude: [editor]` |
 | `tests/reglas.test.js` | Pruebas unitarias de reglas (Node) |
-| `tests/e2e.py` | Pruebas de extremo a extremo con Playwright (levanta su propio servidor y abre Chromium) |
+| `tests/validacion.test.js` | Pruebas unitarias de la validación del contenido (Node) |
+| `tests/e2e.py` | Pruebas de extremo a extremo del juego con Playwright (levanta su propio servidor y abre Chromium) |
+| `tests/editor_e2e.py` | Pruebas de aceptación del editor con Playwright: CA/CP-009, 010, 011 y 020 |
 | `tests/resultados/` | Capturas y resultados de la última ejecución de `e2e.py` |
+| `tests/resultados_editor/` | Capturas, contenido exportado y resultados de la última ejecución de `editor_e2e.py` |
 | `docs/` | Registro de la prueba CA/CP-021 aceptada por el cliente. **No modificar** |
 
 API de prueba expuesta: `window.RetoMixteca = { version, estado(), prueba: { posicion(), irA(destino) } }`.
@@ -53,30 +59,38 @@ API de prueba expuesta: `window.RetoMixteca = { version, estado(), prueba: { pos
 ## Pruebas
 
 ```
-node tests/reglas.test.js     # 12 pruebas de reglas
-python tests/e2e.py           # 14 pruebas en navegador
+node tests/reglas.test.js       # 12 pruebas de reglas
+node tests/validacion.test.js   # 24 pruebas de validación del contenido
+python tests/e2e.py             # 14 pruebas del juego en navegador
+python tests/editor_e2e.py      # 4 pruebas de aceptación del editor en navegador
 ```
 
-- Antes de dar por terminado cualquier cambio, ejecuta **las dos** y muestra el resultado. Todas deben pasar.
-- `e2e.py` borra y reescribe `tests/resultados/`. No hagas commit de esos archivos sin que el equipo lo pida.
+- Antes de dar por terminado cualquier cambio, ejecuta **las cuatro** y muestra el resultado. Todas deben pasar.
+- `e2e.py` borra y reescribe `tests/resultados/`; `editor_e2e.py` hace lo mismo con `tests/resultados_editor/`.
+  No hagas commit de esos archivos sin que el equipo lo pida.
 - Si un cambio requiere modificar una prueba existente, explica por qué antes de hacerlo.
 
-## Siguiente incremento (lo pidió el cliente en FUE-017)
+## Hecho en el incremento 2 (juego 0.2.0 · contenido 1.1)
 
-1. **RF-009 · Editor de contenido, funcionando.** Herramienta **separada** del juego (por ejemplo `editor.html`), por
-   formularios, que edita el contenido y exporta una nueva versión del archivo de contenido que el equipo publica.
-   - RN-004: rechazar un acertijo sin respuesta correcta o que use una pieza o recurso inexistente (ERR-005),
-     conservando el contenido anterior.
-   - ERR-006: rechazar una imagen sin fuente, permiso o tipo de contenido.
-   - Pruebas de aceptación: CA/CP-009 (cambio válido publicado, los 3 niveles siguen completables),
-     CA/CP-010 (sin respuesta → rechazo), CA/CP-011 (imagen sin datos → rechazo), CA/CP-020 (pieza inexistente → rechazo).
-2. **REN-001 y REN-002 · Rendimiento medido frente a cada meta.**
+- **RF-009 · Editor de contenido** en `editor/`, por formularios: enunciados, respuestas, pistas, dificultad, recursos y textos.
+  Botones «Validar y guardar» y «Exportar contenido» (INT-002). Valida antes de guardar (RN-004): un cambio inválido no se
+  guarda y se conserva el anterior; cada error dice el campo y el motivo (ERR-005); un recurso sin fuente, permiso o tipo
+  no se guarda (ERR-006). Calcula la versión: menor si cambian textos, pistas, respuestas, dificultad o recursos; mayor si
+  cambian acertijos, piezas o niveles (SRS 3.9). El equipo publica reemplazando `js/contenido.js` por el exportado.
+- Pruebas de aceptación aprobadas: CA/CP-009 (cambio de respuesta y pista publicado, los 3 niveles completables con 300),
+  CA/CP-010, CA/CP-011 y CA/CP-020.
+- `tests/e2e.py` comprueba la versión por formato («v0.x.y · contenido x.y») y que sus números coincidan con
+  `RetoMixteca.version`, en lugar de un número fijo.
+
+## Siguiente pendiente (lo pidió el cliente en FUE-017)
+
+1. **REN-001 y REN-002 · Rendimiento medido frente a cada meta.**
    - REN-001: carga inicial ≤ 10 s, cinco ejecuciones (CA/CP-022). Reportar los cinco tiempos.
    - REN-002: cada interacción medida del nivel 1 responde en ≤ 1 s, cinco ejecuciones (CA/CP-023). Reportar el máximo de cada ejecución.
    - Registrar antes el entorno de prueba (equipo, navegador, conexión) (PEN-012). No generalizar a otros equipos.
    - El cliente quiere ver el **resultado frente a cada meta**: tabla con meta, valores medidos y si cumple.
 
-Al cambiar el juego, sube `VERSION_JUEGO` (por ejemplo 0.2.0) y anótalo en el README.
+Al cambiar el juego, sube `VERSION_JUEGO` (por ejemplo 0.3.0) y anótalo en el README.
 
 ## Forma de trabajar
 

@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll): el editor de contenido es una herramienta interna y no se publica con el juego (SRS 3.9).
+exclude:
+  - editor
