@@ -40,6 +40,8 @@ https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 | `tests/editor_e2e.py` | Pruebas de aceptación del editor con Playwright: CA/CP-009, 010, 011 y 020 |
 | `tests/resultados/` | Capturas y resultados de la última ejecución de `e2e.py` |
 | `tests/resultados_editor/` | Capturas, contenido exportado y resultados de la última ejecución de `editor_e2e.py` |
+| `tests/rendimiento.py` | Medición de REN-001 y REN-002 (CA/CP-022 y 023) con Google Chrome sobre el juego publicado en GitHub Pages |
+| `tests/resultados_rendimiento/` | Entorno (PEN-012), tablas meta/medido/cumple (`resultados.md`) y todos los valores (`datos.json`) |
 | `docs/` | Registro de la prueba CA/CP-021 aceptada por el cliente. **No modificar** |
 
 API de prueba expuesta: `window.RetoMixteca = { version, estado(), prueba: { posicion(), irA(destino) } }`.
@@ -70,6 +72,17 @@ python tests/editor_e2e.py      # 4 pruebas de aceptación del editor en navegad
   No hagas commit de esos archivos sin que el equipo lo pida.
 - Si un cambio requiere modificar una prueba existente, explica por qué antes de hacerlo.
 
+Medición de rendimiento (no es una de las cuatro suites; se ejecuta sobre la versión **publicada**, así que primero hay que
+hacer push y esperar a que GitHub Pages muestre la versión nueva):
+
+```
+python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 5 ejecuciones del nivel 1 (REN-002)
+```
+
+- Requiere Google Chrome instalado (`channel="chrome"`); abre ventanas de Chrome mientras mide. Equipo conectado a corriente.
+- Registra el entorno automáticamente; lo que no se puede obtener del equipo (conexión) se pasa con `--conexion` o se pregunta.
+- Reescribe `tests/resultados_rendimiento/`. Termina con código 0 solo si se cumplen las dos metas.
+
 ## Hecho en el incremento 2 (juego 0.2.0 · contenido 1.1)
 
 - **RF-009 · Editor de contenido** en `editor/`, por formularios: enunciados, respuestas, pistas, dificultad, recursos y textos.
@@ -82,13 +95,19 @@ python tests/editor_e2e.py      # 4 pruebas de aceptación del editor en navegad
 - `tests/e2e.py` comprueba la versión por formato («v0.x.y · contenido x.y») y que sus números coincidan con
   `RetoMixteca.version`, en lugar de un número fijo.
 
-## Siguiente pendiente (lo pidió el cliente en FUE-017)
+- **REN-001 y REN-002 medidos en v0.2.0** (2026-12-07, `tests/resultados_rendimiento/`), con Chrome 158 en una laptop
+  Lenovo (i7-1185G7, 31.7 GB), Wi-Fi de casa, conectada a corriente (PEN-012). Ambos **cumplen**:
+  - REN-001 (CA/CP-022, meta ≤ 10 s): 0.36 / 0.18 / 0.19 / 0.18 / 0.18 s.
+  - REN-002 (CA/CP-023, meta ≤ 1 s): máximo por ejecución 529 / 530 / 531 / 520 / 546 ms, siempre «Comprobar» correcto →
+    aviso de nivel completado, que incluye una pausa fija de 500 ms del juego (`setTimeout` en `completarNivel`). La respuesta
+    inmediata («¡Correcto!») tarda 28–31 ms; sin esa pausa, el máximo de cada ejecución fue de 31 a 35 ms.
+  - Valen solo para ese entorno; no generalizar.
 
-1. **REN-001 y REN-002 · Rendimiento medido frente a cada meta.**
-   - REN-001: carga inicial ≤ 10 s, cinco ejecuciones (CA/CP-022). Reportar los cinco tiempos.
-   - REN-002: cada interacción medida del nivel 1 responde en ≤ 1 s, cinco ejecuciones (CA/CP-023). Reportar el máximo de cada ejecución.
-   - Registrar antes el entorno de prueba (equipo, navegador, conexión) (PEN-012). No generalizar a otros equipos.
-   - El cliente quiere ver el **resultado frente a cada meta**: tabla con meta, valores medidos y si cumple.
+## Siguiente pendiente
+
+1. **Mejorar el diseño visual** del juego (subir `VERSION_JUEGO`).
+2. **Volver a ejecutar `tests/rendimiento.py` sobre la versión definitiva publicada**, para que la demo y las mediciones
+   de REN-001 y REN-002 sean de la misma versión. Ejecutar también las cuatro suites.
 
 Al cambiar el juego, sube `VERSION_JUEGO` (por ejemplo 0.3.0) y anótalo en el README.
 

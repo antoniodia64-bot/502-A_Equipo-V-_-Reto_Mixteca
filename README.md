@@ -22,7 +22,24 @@ Proceso principal completo (nivel 1, cinco tareas):
 
 También: niveles 2 y 3 jugables, un fragmento por nivel y pantalla final con la lámina reconstruida sin puntos adicionales (RN-009), logros (RF-006), confirmación de «Nueva partida» (ERR-007), aviso de partida incompatible (ERR-008) y un **Registro de prueba** (botón arriba a la derecha) que se puede descargar.
 
-Pendiente para la siguiente entrega: la medición de rendimiento (REN-001, REN-002).
+## Rendimiento (REN-001 y REN-002)
+
+Medido sobre la versión 0.2.0 publicada en GitHub Pages, con Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11), Wi-Fi de casa y conectada a corriente. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
+
+| Requisito | Meta | Medido (5 ejecuciones) | Cumple |
+| --- | --- | --- | --- |
+| REN-001 · Carga inicial (CA/CP-022) | ≤ 10 s cada carga | 0.36 · 0.18 · 0.19 · 0.18 · 0.18 s | Sí |
+| REN-002 · Interacciones del nivel 1 (CA/CP-023) | ≤ 1 s cada interacción | Máximo por ejecución: 529 · 530 · 531 · 520 · 546 ms | Sí |
+
+El máximo de REN-002 es siempre el aviso de nivel completado, que el juego muestra tras una pausa fija de 500 ms; la respuesta inmediata al comprobar («¡Correcto!») tarda unos 30 ms.
+
+Para repetir la medición (requiere Google Chrome instalado y la versión ya publicada en GitHub Pages):
+
+```
+python tests/rendimiento.py --conexion "Wi-Fi de casa"
+```
+
+Cada ejecución usa un perfil de Chrome nuevo y sin caché. Los tiempos se toman con el reloj del navegador: la carga, desde que inicia la navegación hasta que la pantalla de inicio está lista para usarse; cada interacción, desde la tecla o el clic hasta que el resultado se ve en pantalla.
 
 ## Editor de contenido (herramienta interna)
 
@@ -60,6 +77,8 @@ Pendiente para la siguiente entrega: la medición de rendimiento (REN-001, REN-0
 | `tests/resultados/` | Resultados, capturas y registro de la última ejecución |
 | `tests/editor_e2e.py` | Pruebas del editor en navegador (CA/CP-009, 010, 011 y 020): `python tests/editor_e2e.py` |
 | `tests/resultados_editor/` | Resultados, capturas y contenido exportado de la última ejecución de `editor_e2e.py` |
+| `tests/rendimiento.py` | Medición de REN-001 y REN-002 en Google Chrome sobre el juego publicado: `python tests/rendimiento.py --conexion "…"` |
+| `tests/resultados_rendimiento/` | Entorno de prueba, tablas meta / medido / cumple y datos en JSON de la última medición |
 | `_config.yml` | Configuración de GitHub Pages: excluye `editor/` |
 
 ## Decisión técnica
