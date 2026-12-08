@@ -118,13 +118,20 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
   - REN-002 (meta ≤ 1 s): máximo por ejecución 544 / 544 / 546 / 545 / 529 ms, siempre el aviso de nivel completado
     (incluye la pausa fija de 500 ms). «¡Correcto!» tarda 27–29 ms. Sin esa pausa, el máximo fue de 31 a 36 ms en las
     ejecuciones 1–4; en la 5, una colocación de pieza tardó 163 ms (caso aislado, dentro de la meta).
-  - Las cifras de v0.2.0 de arriba quedan como historial; la medición vigente es la de v0.3.0.
+  - Las cifras de v0.2.0 y v0.3.0 quedan como historial; la medición vigente es la de v0.3.1 (abajo).
 
 ## Hecho en v0.3.1
 
 - Corrección del HUD: al completar un nivel, `progreso.enCurso` ya apunta al siguiente, pero el HUD conserva las
   pistas del nivel completado (`pistasCompletado` en `juego.js`) hasta «Ir al siguiente nivel». Solo afecta a la pantalla:
   no cambian reglas, puntajes ni lo guardado. Prueba «HUD» en `tests/e2e.py`.
+- **REN-001 y REN-002 medidos en v0.3.1 publicada** (2026-12-08, medición vigente, `tests/resultados_rendimiento/`),
+  mismo entorno (Chrome 158, Lenovo i7-1185G7, Wi-Fi de casa, conectada a corriente; PEN-012). Ambos **cumplen**:
+  - REN-001 (meta ≤ 10 s): 0.32 / 0.26 / 0.23 / 0.27 / 0.24 s.
+  - REN-002 (meta ≤ 1 s): máximo por ejecución 528 / 528 / 544 / 546 / 543 ms, siempre el aviso de nivel completado
+    (incluye la pausa fija de 500 ms). «¡Correcto!» tarda 27–30 ms. Sin esa pausa, el máximo fue de 31 a 35 ms, salvo
+    una apertura del acertijo de 69 ms en la ejecución 3.
+- Etiqueta anotada `v0.3.1` («Versión entregada · Entrega final») sobre el commit de esta medición.
 
 ## Siguiente pendiente
 

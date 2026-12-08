@@ -1,13 +1,13 @@
 {
-  "fecha": "2026-12-07T23:50:02",
+  "fecha": "2026-12-08T00:19:45",
   "url": "https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/",
   "entorno": {
     "so": "Microsoft Windows 11 Pro 26H2 (compilación 26300.9974, 64 bits)",
     "equipo": "LENOVO 20XXS1PE00",
     "procesador": "11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz (4 núcleos, 8 hilos)",
     "ram": "31.7 GB",
-    "red": "Intel(R) Wi-Fi 6 AX201 160MHz, enlace 72.2 Mbps",
-    "alimentacion": "conectado a corriente (batería 39%)",
+    "red": "Intel(R) Wi-Fi 6 AX201 160MHz, enlace 65 Mbps",
+    "alimentacion": "conectado a corriente (batería 72%)",
     "energia": "Equilibrado",
     "navegador": "Google Chrome 158.0.8127.108 (channel=\"chrome\", ventana visible, perfil temporal)",
     "conexion": "Wi-Fi de casa",
@@ -19,58 +19,58 @@
   },
   "REN-001": [
     {
-      "lista_ms": 857,
-      "respuesta_html": 399,
-      "dom_listo": 859.1,
-      "load": 859.4,
+      "lista_ms": 319.9,
+      "respuesta_html": 101.1,
+      "dom_listo": 322.8,
+      "load": 323.1,
       "recursos": {
         "total": 7,
         "de_red": 7,
-        "bytes": 29243
+        "bytes": 29373
       }
     },
     {
-      "lista_ms": 264.2,
-      "respuesta_html": 96.5,
-      "dom_listo": 269.4,
-      "load": 270.1,
+      "lista_ms": 262.4,
+      "respuesta_html": 80.5,
+      "dom_listo": 264.5,
+      "load": 264.8,
       "recursos": {
         "total": 7,
         "de_red": 7,
-        "bytes": 29243
+        "bytes": 29373
       }
     },
     {
-      "lista_ms": 342.9,
-      "respuesta_html": 139.7,
-      "dom_listo": 346.3,
-      "load": 346.5,
+      "lista_ms": 230.4,
+      "respuesta_html": 96,
+      "dom_listo": 232.2,
+      "load": 232.4,
       "recursos": {
         "total": 7,
         "de_red": 7,
-        "bytes": 29243
+        "bytes": 29373
       }
     },
     {
-      "lista_ms": 524,
-      "respuesta_html": 158.3,
-      "dom_listo": 527.2,
-      "load": 527.5,
+      "lista_ms": 266.1,
+      "respuesta_html": 89.8,
+      "dom_listo": 273.5,
+      "load": 273.9,
       "recursos": {
         "total": 7,
         "de_red": 7,
-        "bytes": 29243
+        "bytes": 29373
       }
     },
     {
-      "lista_ms": 421,
-      "respuesta_html": 174.1,
-      "dom_listo": 422.9,
-      "load": 423.4,
+      "lista_ms": 241.2,
+      "respuesta_html": 105,
+      "dom_listo": 243.5,
+      "load": 243.6,
       "recursos": {
         "total": 7,
         "de_red": 7,
-        "bytes": 29243
+        "bytes": 29373
       }
     }
   ],
@@ -80,142 +80,452 @@
         {
           "interaccion": "iniciar nivel",
           "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
-          "ms": 25.1
+          "ms": 24.3
         },
         {
           "interaccion": "moverse",
           "detalle": "tecla ArrowRight → el aprendiz se desplaza",
-          "ms": 35.9
+          "ms": 33.5
         },
         {
           "interaccion": "moverse",
           "detalle": "tecla ArrowDown → el aprendiz se desplaza",
-          "ms": 25.9
+          "ms": 34.5
         },
         {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
-          "ms": 20.8
+          "ms": 32.7
         },
         {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
-          "ms": 26.4
+          "ms": 21.7
         },
         {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
-          "ms": 22.0
+          "ms": 33.2
         },
         {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
-          "ms": 29.8
+          "ms": 22.1
         },
         {
           "interaccion": "abrir acertijo",
           "detalle": "tecla E junto al códice → acertijo en pantalla",
-          "ms": 27.4
+          "ms": 28.7
         },
         {
           "interaccion": "pedir pista",
           "detalle": "clic en «Pedir pista» → panel de pistas abierto",
-          "ms": 29.6
+          "ms": 27.0
         },
         {
           "interaccion": "pedir pista",
           "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
-          "ms": 30.1
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
-          "ms": 28.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 26.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
-          "ms": 26.1
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 28.3
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
-          "ms": 26.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 28.5
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
-          "ms": 29.3
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 29.3
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
-          "ms": 28.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
-          "ms": 27.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
           "ms": 28.1
         },
         {
           "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
+          "ms": 29.9
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 31.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
+          "ms": 30.0
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 30.1
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
+          "ms": 32.7
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 30.7
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
+          "ms": 27.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
+          "ms": 30.7
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
+          "ms": 34.1
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
+          "ms": 28.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 27.2
+        },
+        {
+          "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
-          "ms": 27.7
+          "ms": 23.4
         },
         {
           "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 27.5
+          "ms": 31.8
         },
         {
           "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
-          "ms": 28.7
+          "ms": 29.5
         },
         {
           "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 27.3
+          "ms": 34.0
         },
         {
           "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
-          "ms": 29.2
+          "ms": 28.0
         },
         {
           "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 28.6
+          "ms": 27.8
         },
         {
           "interaccion": "comprobar",
           "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
-          "ms": 28.4
+          "ms": 28.3
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden correcto → aviso de nivel completado (incluye la pausa de 500 ms del juego)",
+          "ms": 528.2
+        }
+      ],
+      "nivel1_completado": true,
+      "recursos": {
+        "total": 8,
+        "de_red": 8,
+        "bytes": 34815
+      }
+    },
+    {
+      "medidas": [
+        {
+          "interaccion": "iniciar nivel",
+          "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
+          "ms": 29.8
+        },
+        {
+          "interaccion": "moverse",
+          "detalle": "tecla ArrowRight → el aprendiz se desplaza",
+          "ms": 25.2
+        },
+        {
+          "interaccion": "moverse",
+          "detalle": "tecla ArrowDown → el aprendiz se desplaza",
+          "ms": 33.2
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
+          "ms": 22.4
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
+          "ms": 22.6
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
+          "ms": 21.7
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
+          "ms": 27.8
+        },
+        {
+          "interaccion": "abrir acertijo",
+          "detalle": "tecla E junto al códice → acertijo en pantalla",
+          "ms": 30.0
+        },
+        {
+          "interaccion": "pedir pista",
+          "detalle": "clic en «Pedir pista» → panel de pistas abierto",
+          "ms": 29.4
+        },
+        {
+          "interaccion": "pedir pista",
+          "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
+          "ms": 28.7
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
+          "ms": 29.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 28.2
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
+          "ms": 30.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 30.5
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
+          "ms": 30.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 28.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
+          "ms": 27.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
+          "ms": 26.5
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
+          "ms": 24.7
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
+          "ms": 25.0
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 26.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
+          "ms": 32.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 29.7
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
+          "ms": 27.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 29.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
+          "ms": 28.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
+          "ms": 28.9
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
+          "ms": 30.4
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden correcto → aviso de nivel completado (incluye la pausa de 500 ms del juego)",
+          "ms": 528.4
+        }
+      ],
+      "nivel1_completado": true,
+      "recursos": {
+        "total": 7,
+        "de_red": 7,
+        "bytes": 29373
+      }
+    },
+    {
+      "medidas": [
+        {
+          "interaccion": "iniciar nivel",
+          "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
+          "ms": 28.3
+        },
+        {
+          "interaccion": "moverse",
+          "detalle": "tecla ArrowRight → el aprendiz se desplaza",
+          "ms": 23.7
+        },
+        {
+          "interaccion": "moverse",
+          "detalle": "tecla ArrowDown → el aprendiz se desplaza",
+          "ms": 22.3
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
+          "ms": 30.2
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
+          "ms": 25.0
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
+          "ms": 26.3
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
+          "ms": 18.7
+        },
+        {
+          "interaccion": "abrir acertijo",
+          "detalle": "tecla E junto al códice → acertijo en pantalla",
+          "ms": 68.9
+        },
+        {
+          "interaccion": "pedir pista",
+          "detalle": "clic en «Pedir pista» → panel de pistas abierto",
+          "ms": 23.7
+        },
+        {
+          "interaccion": "pedir pista",
+          "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
+          "ms": 26.9
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
+          "ms": 28.0
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 25.9
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
+          "ms": 28
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 25.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
+          "ms": 31.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 27.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
+          "ms": 28.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
+          "ms": 28.7
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
+          "ms": 25.2
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
+          "ms": 27.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 21.0
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
+          "ms": 30.5
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 26.7
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
+          "ms": 29.5
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 30.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
+          "ms": 28.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
+          "ms": 31.0
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
+          "ms": 27.1
         },
         {
           "interaccion": "comprobar",
@@ -225,9 +535,9 @@
       ],
       "nivel1_completado": true,
       "recursos": {
-        "total": 8,
-        "de_red": 8,
-        "bytes": 34685
+        "total": 7,
+        "de_red": 7,
+        "bytes": 29373
       }
     },
     {
@@ -235,619 +545,309 @@
         {
           "interaccion": "iniciar nivel",
           "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
-          "ms": 30.8
+          "ms": 28.1
         },
         {
           "interaccion": "moverse",
           "detalle": "tecla ArrowRight → el aprendiz se desplaza",
-          "ms": 20.4
+          "ms": 25.1
         },
         {
           "interaccion": "moverse",
           "detalle": "tecla ArrowDown → el aprendiz se desplaza",
-          "ms": 23.0
+          "ms": 18.3
         },
         {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
-          "ms": 35.3
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
-          "ms": 20.2
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
-          "ms": 26.6
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
-          "ms": 23.2
-        },
-        {
-          "interaccion": "abrir acertijo",
-          "detalle": "tecla E junto al códice → acertijo en pantalla",
-          "ms": 26.1
-        },
-        {
-          "interaccion": "pedir pista",
-          "detalle": "clic en «Pedir pista» → panel de pistas abierto",
-          "ms": 26.7
-        },
-        {
-          "interaccion": "pedir pista",
-          "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
-          "ms": 27.5
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
-          "ms": 27.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 26.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
-          "ms": 28.4
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
           "ms": 30.0
         },
         {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
-          "ms": 27.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 27.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
-          "ms": 28.3
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 28.8
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
-          "ms": 28.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
-          "ms": 28.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 30
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
-          "ms": 26.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 28.7
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
-          "ms": 29.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 28.5
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
-          "ms": 26.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 26.9
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
-          "ms": 26.6
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden correcto → aviso de nivel completado (incluye la pausa de 500 ms del juego)",
-          "ms": 543.8
-        }
-      ],
-      "nivel1_completado": true,
-      "recursos": {
-        "total": 7,
-        "de_red": 7,
-        "bytes": 29243
-      }
-    },
-    {
-      "medidas": [
-        {
-          "interaccion": "iniciar nivel",
-          "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
-          "ms": 27.2
-        },
-        {
-          "interaccion": "moverse",
-          "detalle": "tecla ArrowRight → el aprendiz se desplaza",
-          "ms": 29.3
-        },
-        {
-          "interaccion": "moverse",
-          "detalle": "tecla ArrowDown → el aprendiz se desplaza",
-          "ms": 21.6
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
-          "ms": 25.5
-        },
-        {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
-          "ms": 23.1
+          "ms": 32.4
         },
         {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
-          "ms": 32.0
+          "ms": 22.1
         },
         {
           "interaccion": "recoger pieza",
           "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
-          "ms": 19.5
+          "ms": 21.6
         },
         {
           "interaccion": "abrir acertijo",
           "detalle": "tecla E junto al códice → acertijo en pantalla",
-          "ms": 19.5
+          "ms": 24.7
         },
         {
           "interaccion": "pedir pista",
           "detalle": "clic en «Pedir pista» → panel de pistas abierto",
-          "ms": 28.6
+          "ms": 29.1
         },
         {
           "interaccion": "pedir pista",
           "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
-          "ms": 29.4
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
-          "ms": 29.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 29.1
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
-          "ms": 28.3
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 26.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
-          "ms": 29.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
           "ms": 27.7
         },
         {
           "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
+          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
+          "ms": 25.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
           "ms": 28.1
         },
         {
           "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 28.0
+          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
+          "ms": 27.7
         },
         {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 27.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
           "ms": 28.3
         },
         {
           "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
-          "ms": 27.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 28.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
-          "ms": 28.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 28.2
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
-          "ms": 28.7
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 28.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
-          "ms": 26.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 28.1
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
-          "ms": 28.4
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden correcto → aviso de nivel completado (incluye la pausa de 500 ms del juego)",
-          "ms": 546.4
-        }
-      ],
-      "nivel1_completado": true,
-      "recursos": {
-        "total": 7,
-        "de_red": 7,
-        "bytes": 29243
-      }
-    },
-    {
-      "medidas": [
-        {
-          "interaccion": "iniciar nivel",
-          "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
-          "ms": 26.2
-        },
-        {
-          "interaccion": "moverse",
-          "detalle": "tecla ArrowRight → el aprendiz se desplaza",
-          "ms": 30.4
-        },
-        {
-          "interaccion": "moverse",
-          "detalle": "tecla ArrowDown → el aprendiz se desplaza",
-          "ms": 28.7
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
-          "ms": 28.4
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
-          "ms": 28.6
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
-          "ms": 28.6
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
-          "ms": 20.6
-        },
-        {
-          "interaccion": "abrir acertijo",
-          "detalle": "tecla E junto al códice → acertijo en pantalla",
-          "ms": 29.6
-        },
-        {
-          "interaccion": "pedir pista",
-          "detalle": "clic en «Pedir pista» → panel de pistas abierto",
-          "ms": 28.7
-        },
-        {
-          "interaccion": "pedir pista",
-          "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
-          "ms": 27.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
-          "ms": 31.1
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 27.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
-          "ms": 28.2
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 27.5
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
-          "ms": 29.9
-        },
-        {
-          "interaccion": "colocar pieza",
           "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 28.5
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
-          "ms": 27.4
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 29.2
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
-          "ms": 26.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
-          "ms": 20.5
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 28.2
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
-          "ms": 29.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 28.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
-          "ms": 28.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 27.6
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
-          "ms": 26.2
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 27.1
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
-          "ms": 28.6
-        },
-        {
-          "interaccion": "comprobar",
-          "detalle": "clic en «Comprobar» con orden correcto → aviso de nivel completado (incluye la pausa de 500 ms del juego)",
-          "ms": 544.9
-        }
-      ],
-      "nivel1_completado": true,
-      "recursos": {
-        "total": 7,
-        "de_red": 7,
-        "bytes": 29243
-      }
-    },
-    {
-      "medidas": [
-        {
-          "interaccion": "iniciar nivel",
-          "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
-          "ms": 25.7
-        },
-        {
-          "interaccion": "moverse",
-          "detalle": "tecla ArrowRight → el aprendiz se desplaza",
-          "ms": 19.7
-        },
-        {
-          "interaccion": "moverse",
-          "detalle": "tecla ArrowDown → el aprendiz se desplaza",
-          "ms": 28.0
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
-          "ms": 26.8
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
-          "ms": 23.7
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
-          "ms": 31.4
-        },
-        {
-          "interaccion": "recoger pieza",
-          "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
-          "ms": 28.5
-        },
-        {
-          "interaccion": "abrir acertijo",
-          "detalle": "tecla E junto al códice → acertijo en pantalla",
-          "ms": 31.0
-        },
-        {
-          "interaccion": "pedir pista",
-          "detalle": "clic en «Pedir pista» → panel de pistas abierto",
-          "ms": 26.6
-        },
-        {
-          "interaccion": "pedir pista",
-          "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
-          "ms": 28.2
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
-          "ms": 27.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
           "ms": 30.1
         },
         {
           "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
-          "ms": 29.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 162.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
-          "ms": 30.4
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
-          "ms": 29.0
-        },
-        {
-          "interaccion": "colocar pieza",
           "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
-          "ms": 28.8
+          "ms": 31.2
         },
         {
           "interaccion": "colocar pieza",
           "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 29.9
+          "ms": 27.4
         },
         {
           "interaccion": "comprobar",
           "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
-          "ms": 28.0
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
-          "ms": 23.8
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
-          "ms": 28.4
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
-          "ms": 27.2
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
-          "ms": 27.5
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
-          "ms": 29.9
-        },
-        {
-          "interaccion": "colocar pieza",
-          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
           "ms": 28.9
         },
         {
           "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
+          "ms": 28.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 31.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
+          "ms": 30.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 29.9
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
+          "ms": 28.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 27.7
+        },
+        {
+          "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
-          "ms": 30
+          "ms": 27.2
         },
         {
           "interaccion": "colocar pieza",
           "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
-          "ms": 29.8
+          "ms": 28.9
         },
         {
           "interaccion": "comprobar",
           "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
-          "ms": 28.6
+          "ms": 29.2
         },
         {
           "interaccion": "comprobar",
           "detalle": "clic en «Comprobar» con orden correcto → aviso de nivel completado (incluye la pausa de 500 ms del juego)",
-          "ms": 528.8
+          "ms": 545.9
         }
       ],
       "nivel1_completado": true,
       "recursos": {
         "total": 7,
         "de_red": 7,
-        "bytes": 29243
+        "bytes": 29373
+      }
+    },
+    {
+      "medidas": [
+        {
+          "interaccion": "iniciar nivel",
+          "detalle": "clic en «Nueva partida» → nivel 1 en pantalla",
+          "ms": 27.2
+        },
+        {
+          "interaccion": "moverse",
+          "detalle": "tecla ArrowRight → el aprendiz se desplaza",
+          "ms": 26.8
+        },
+        {
+          "interaccion": "moverse",
+          "detalle": "tecla ArrowDown → el aprendiz se desplaza",
+          "ms": 22.6
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e1 → contador «Piezas: 1/4»",
+          "ms": 27.5
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e2 → contador «Piezas: 2/4»",
+          "ms": 21.1
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e3 → contador «Piezas: 3/4»",
+          "ms": 30.5
+        },
+        {
+          "interaccion": "recoger pieza",
+          "detalle": "tecla E junto a e4 → contador «Piezas: 4/4»",
+          "ms": 25.8
+        },
+        {
+          "interaccion": "abrir acertijo",
+          "detalle": "tecla E junto al códice → acertijo en pantalla",
+          "ms": 30.9
+        },
+        {
+          "interaccion": "pedir pista",
+          "detalle": "clic en «Pedir pista» → panel de pistas abierto",
+          "ms": 27.6
+        },
+        {
+          "interaccion": "pedir pista",
+          "detalle": "clic en «Pedir pista nueva» → la pista aparece en la lista",
+          "ms": 27.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e1 → queda seleccionada",
+          "ms": 27.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 27.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e3 → queda seleccionada",
+          "ms": 26.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 28.7
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e2 → queda seleccionada",
+          "ms": 26.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 29.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la pieza e4 → queda seleccionada",
+          "ms": 28.6
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden incorrecto: clic en la casilla 4 → la pieza aparece en ella",
+          "ms": 26.6
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden incorrecto → retroalimentación en pantalla",
+          "ms": 25.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e1 → queda seleccionada",
+          "ms": 30.0
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 1 → la pieza aparece en ella",
+          "ms": 29.3
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e2 → queda seleccionada",
+          "ms": 26.4
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 2 → la pieza aparece en ella",
+          "ms": 29.2
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e3 → queda seleccionada",
+          "ms": 28.5
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 3 → la pieza aparece en ella",
+          "ms": 27.8
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la pieza e4 → queda seleccionada",
+          "ms": 28.5
+        },
+        {
+          "interaccion": "colocar pieza",
+          "detalle": "orden correcto: clic en la casilla 4 → la pieza aparece en ella",
+          "ms": 28.7
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden correcto → «¡Correcto!» en pantalla",
+          "ms": 26.9
+        },
+        {
+          "interaccion": "comprobar",
+          "detalle": "clic en «Comprobar» con orden correcto → aviso de nivel completado (incluye la pausa de 500 ms del juego)",
+          "ms": 542.7
+        }
+      ],
+      "nivel1_completado": true,
+      "recursos": {
+        "total": 7,
+        "de_red": 7,
+        "bytes": 29373
       }
     }
   ],
