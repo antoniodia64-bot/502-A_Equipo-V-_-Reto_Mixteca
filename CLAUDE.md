@@ -119,15 +119,15 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
   - REN-002 (meta ≤ 1 s): máximo por ejecución 544 / 544 / 546 / 545 / 529 ms, siempre el aviso de nivel completado
     (incluye la pausa fija de 500 ms). «¡Correcto!» tarda 27–29 ms. Sin esa pausa, el máximo fue de 31 a 36 ms en las
     ejecuciones 1–4; en la 5, una colocación de pieza tardó 163 ms (caso aislado, dentro de la meta).
-  - Las cifras de v0.2.0 y v0.3.0 quedan como historial; la medición vigente es la de v0.3.1 (abajo).
+  - Las cifras de v0.2.0 y v0.3.0 quedan como historial.
 
 ## Hecho en v0.3.1
 
 - Corrección del HUD: al completar un nivel, `progreso.enCurso` ya apunta al siguiente, pero el HUD conserva las
   pistas del nivel completado (`pistasCompletado` en `juego.js`) hasta «Ir al siguiente nivel». Solo afecta a la pantalla:
   no cambian reglas, puntajes ni lo guardado. Prueba «HUD» en `tests/e2e.py`.
-- **REN-001 y REN-002 medidos en v0.3.1 publicada** (2026-12-08, medición vigente, `tests/resultados_rendimiento/`),
-  mismo entorno (Chrome 158, Lenovo i7-1185G7, Wi-Fi de casa, conectada a corriente; PEN-012). Ambos **cumplen**:
+- **REN-001 y REN-002 medidos en v0.3.1 publicada** (2026-12-08, `tests/resultados_rendimiento/`; historial,
+  la vigente es la de v0.4.0), mismo entorno (Chrome 158, Lenovo i7-1185G7, Wi-Fi de casa, conectada a corriente; PEN-012). Ambos **cumplen**:
   - REN-001 (meta ≤ 10 s): 0.32 / 0.26 / 0.23 / 0.27 / 0.24 s.
   - REN-002 (meta ≤ 1 s): máximo por ejecución 528 / 528 / 544 / 546 / 543 ms, siempre el aviso de nivel completado
     (incluye la pausa fija de 500 ms). «¡Correcto!» tarda 27–30 ms. Sin esa pausa, el máximo fue de 31 a 35 ms, salvo
@@ -152,10 +152,17 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
 - `tests/resultados/` se conserva con la evidencia de la 0.4.0 (versión que se entrega).
 - `docs/registro_CACP-021.md`: corregidas las líneas 17 (válido = intento 3) y 66 (aceptada en FUE-016), a pedido del equipo.
 
+- **REN-001 y REN-002 medidos en v0.4.0 publicada** (2026-12-08, medición vigente, `tests/resultados_rendimiento/`):
+  Chrome 158, Lenovo i7-1185G7, Wi-Fi de casa, **con batería (72 %)**, no conectada a corriente; el equipo decidió
+  conservarla (PEN-012: no comparable directamente con las anteriores). Ambos **cumplen**:
+  - REN-001 (meta ≤ 10 s): 0.45 / 0.49 / 0.35 / 0.38 / 0.34 s.
+  - REN-002 (meta ≤ 1 s): máximo por ejecución 541 / 546 / 526 / 527 / 544 ms, siempre el aviso de nivel completado
+    (incluye la pausa fija de 500 ms). «¡Correcto!» tarda 25–27 ms. Sin esa pausa, el máximo fue de 34 a 72 ms
+    (72 ms: «Nueva partida» → nivel 1 en la ejecución 1).
+- Etiqueta anotada `v0.4.0` («Versión entregada · Entrega final») sobre el commit de esta medición.
+
 ## Siguiente pendiente
 
-- Tras el push de la 0.4.0 (lo pide el equipo), medir REN-001 y REN-002 sobre la versión publicada con
-  `tests/rendimiento.py` y actualizar README y esta guía con la medición vigente.
 - Al cambiar el juego, sube `VERSION_JUEGO` y anótalo en el README.
 
 ## Forma de trabajar

@@ -26,18 +26,17 @@ También: niveles 2 y 3 jugables, un fragmento por nivel y pantalla final con la
 
 ## Rendimiento (REN-001 y REN-002)
 
-> **Pendiente:** medir la versión 0.4.0 cuando esté publicada en GitHub Pages. Las cifras de abajo son de la 0.3.1.
-
-Medido el 2026-12-08 sobre la **versión 0.3.1** publicada en GitHub Pages. Se usó Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11), con el Wi-Fi de casa y la laptop conectada a corriente. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
+Medido el 2026-12-08 sobre la **versión 0.4.0** publicada en GitHub Pages. Se usó Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11), con el Wi-Fi de casa. **Esta vez la laptop estaba con batería (72 %)**, no conectada a corriente como en las mediciones anteriores; el equipo decidió conservar esta medición. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
 
 | Requisito | Meta | Medido (5 ejecuciones) | Cumple |
 | --- | --- | --- | --- |
-| REN-001 · Carga inicial (CA/CP-022) | ≤ 10 s cada carga | 0.32 · 0.26 · 0.23 · 0.27 · 0.24 s | Sí |
-| REN-002 · Interacciones del nivel 1 (CA/CP-023) | ≤ 1 s cada interacción | Máximo por ejecución: 528 · 528 · 544 · 546 · 543 ms | Sí |
+| REN-001 · Carga inicial (CA/CP-022) | ≤ 10 s cada carga | 0.45 · 0.49 · 0.35 · 0.38 · 0.34 s | Sí |
+| REN-002 · Interacciones del nivel 1 (CA/CP-023) | ≤ 1 s cada interacción | Máximo por ejecución: 541 · 546 · 526 · 527 · 544 ms | Sí |
 
-El máximo de REN-002 es siempre el aviso de nivel completado, que el juego muestra después de una pausa fija de 500 ms. La respuesta inmediata al comprobar («¡Correcto!») tarda de 27 a 30 ms.
+El máximo de REN-002 es siempre el aviso de nivel completado, que el juego muestra después de una pausa fija de 500 ms. La respuesta inmediata al comprobar («¡Correcto!») tarda de 25 a 27 ms. Sin contar ese aviso, el máximo de cada ejecución fue de 34 a 72 ms.
 
-Mediciones anteriores, en el mismo entorno:
+Mediciones anteriores, en el mismo equipo y conectado a corriente:
+- Versión 0.3.1: carga de 0.23 a 0.32 s e interacciones de 528 a 546 ms.
 - Versión 0.3.0: carga de 0.26 a 0.86 s e interacciones de 529 a 546 ms.
 - Versión 0.2.0: carga de 0.18 a 0.36 s e interacciones de 520 a 546 ms.
 
