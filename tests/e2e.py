@@ -114,10 +114,12 @@ PLAN_JS = """({destino, alcance, paso}) => {
   const p0 = RetoMixteca.prueba.posicion();
   const objs = nivel.piezas.filter(p => !est.recogidas.includes(p.id)).map(p => ({clave: p.id, x: p.x, y: p.y}))
     .concat(nivel.estelas.map((e, i) => ({clave: 'estela' + i, x: e.x, y: e.y})), [{clave: 'altar', x: nivel.altar.x, y: nivel.altar.y}]);
-  const meta = objs.find(o => o.clave === destino);
+  // destino: la clave de un objeto, o un punto {x, y} al que hay que llegar a menos de «alcance»
+  const punto = typeof destino === 'object';
+  const meta = punto ? destino : objs.find(o => o.clave === destino);
   if (!meta) return {error: 'no hay objeto ' + destino};
   const llega = (x, y) => { const d = Math.hypot(meta.x - x, meta.y - y);
-    return d < alcance && objs.every(o => o === meta || Math.hypot(o.x - x, o.y - y) > d); };
+    return d < alcance && (punto || objs.every(o => o === meta || Math.hypot(o.x - x, o.y - y) > d)); };
   if (llega(p0.x, p0.y)) return {llego: true};
   const N = 420, C = 210, idx = (i, j) => (i + C) * N + (j + C), libre = (i, j) => mapa.libre(p0.x + i * paso, p0.y + j * paso);
   const previo = new Int32Array(N * N).fill(-1), dirs = [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]];
@@ -187,6 +189,41 @@ def sostener(pg, teclas, ms):
         pg.keyboard.up(t)
     pg.wait_for_timeout(60)
     return pg.evaluate(PARAR_JS)
+
+
+# Se cumple (se revisa en cada cuadro) cuando el aprendiz ya se movió y lleva 6 cuadros quieto, o cuando recorrió
+# «limite» px. Cuenta cuadros y distancia, no tiempo: el resultado no depende de la velocidad del equipo.
+PARADO_JS = """(limite) => { const p = window.__pos, n = p.length; if (n < 7) return false;
+  let largo = 0; for (let i = 1; i < n; i++) largo += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y);
+  if (limite && largo >= limite) return true;
+  if (largo === 0 && n < 30) return false;
+  for (let i = n - 6; i < n; i++) if (p[i].x !== p[n - 7].x || p[i].y !== p[n - 7].y) return false;
+  return true; }"""
+
+
+def sostener_hasta_parar(pg, teclas, limite=None):
+    """Mantiene teclas reales hasta que el aprendiz se detiene (o recorre «limite» px) y devuelve su posición en cada
+    cuadro. No usa un tiempo fijo, para que el resultado no dependa de la velocidad del equipo."""
+    pg.evaluate(GRABAR_JS)
+    for t in teclas:
+        pg.keyboard.down(t)
+    pg.wait_for_function(PARADO_JS, arg=limite, polling="raf", timeout=120000)
+    for t in teclas:
+        pg.keyboard.up(t)
+    pg.wait_for_timeout(60)
+    return pg.evaluate(PARAR_JS)
+
+
+def paso_maximo(muestras):
+    """Lo más que avanzó el aprendiz en un cuadro (depende de los cuadros por segundo del equipo)."""
+    return max((math.hypot(b["x"] - a["x"], b["y"] - a["y"]) for a, b in zip(muestras, muestras[1:])), default=0)
+
+
+def tope_orilla(tandas):
+    """Distancia máxima al agua a la que puede quedar detenido: el juego rechaza el paso completo que entraría al
+    agua, así que se detiene a lo más un paso antes de su límite (11 px). Nunca menos que los 14 px de siempre.
+    Recibe cada tanda de muestras por separado (entre tandas, irA mueve al aprendiz de un salto)."""
+    return max(14, 11 + max(paso_maximo(m) for m in tandas))
 
 
 def abrir_nivel(pg, nivel):
@@ -571,18 +608,21 @@ with sync_playwright() as p:
     # Río (contenido publicado: ningún camino lo cruza, así que no hay puente): bajar hacia él en tres puntos y
     # deslizarse en diagonal a lo largo de la orilla
     puentes_publicado = pz.evaluate("Mapa.de(CONTENIDO.niveles[0]).puentes.length")
-    rio_muestras, orillas = [], []
+    rio_muestras, orillas, tandas_rio = [], [], []
     for destino, antes in ((0, None), ("e3", ["ArrowUp"]), ("e4", None)):
         ir(pz, destino)
         if antes:
-            sostener(pz, antes, 200)   # irA deja a e3 justo al borde del agua: primero se aparta un paso
-        m = sostener(pz, ["ArrowDown"], 1300)
+            sostener_hasta_parar(pz, antes, limite=10)   # irA deja a e3 justo al borde del agua: primero se aparta
+        m = sostener_hasta_parar(pz, ["ArrowDown"])
+        tandas_rio.append(m)
         rio_muestras += m
         orillas.append(m[-1])
-    ir(pz, 0); m = sostener(pz, ["ArrowDown", "ArrowRight"], 2200); rio_muestras += m; orillas.append(m[-1])
+    # En diagonal se desliza por la orilla: se sostiene hasta recorrer 420 px (lo que antes daban 2.2 s) o detenerse.
+    ir(pz, 0); m = sostener_hasta_parar(pz, ["ArrowDown", "ArrowRight"], limite=420); tandas_rio.append(m); rio_muestras += m; orillas.append(m[-1])
     captura(pz, "v040_rio_orilla")
     mojadas = [s for s in rio_muestras if sombra_en_agua(rio, s["x"], s["y"]) or not al_norte(rio, s)]
     junto_al_agua = [dist_rio(rio, s["x"], s["y"] + SOMBRA[0]) - rio["ancho"] / 2 for s in orillas]
+    tope_publicado = tope_orilla(tandas_rio)
 
     # Alcance caminando en el nivel 1 (desde el inicio)
     abrir_nivel(pz, "n1")
@@ -632,27 +672,62 @@ with sync_playwright() as p:
     pp.goto(URL)
     pp.evaluate("localStorage.clear()")
     abrir_nivel(pp, "n1")
-    puentes = pp.evaluate("Mapa.de(CONTENIDO.niveles[0]).puentes.map(p => [p.a.map(Math.round), p.b.map(Math.round)])")
-    fuera_del_puente = []
+    tramos_puente = pp.evaluate("Mapa.de(CONTENIDO.niveles[0]).puentes.map(p => [p.a, p.b])")
+    puentes = [[[round(v) for v in a], [round(v) for v in b]] for a, b in tramos_puente]
+    medio_puente = pp.evaluate("Mapa.MEDIO_PUENTE")
+    # Fuera del puente: se mantiene la flecha hasta que el aprendiz se detiene (no un tiempo fijo, para que no dependa
+    # de la velocidad del equipo); debe haber llegado a la orilla y quedarse en ella.
+    fuera_del_puente, orilla_sintetico, tandas_sintetico = [], [], []
     for destino in (0, "e2"):
         ir(pp, destino)
-        fuera_del_puente += sostener(pp, ["ArrowDown"], 1300)
+        m = sostener_hasta_parar(pp, ["ArrowDown"])
+        tandas_sintetico.append(m)
+        fuera_del_puente += m
+        orilla_sintetico.append(dist_rio(rio, m[-1]["x"], m[-1]["y"] + SOMBRA[0]) - rio["ancho"] / 2)
     cruzo_fuera = [s for s in fuera_del_puente if sombra_en_agua(rio, s["x"], s["y"]) or not al_norte(rio, s)]
+    tope_sintetico = tope_orilla(tandas_sintetico)
+    # Por el puente: la meta es un punto de la orilla sur desde donde E examina la escena 3. Se elige de modo que todo
+    # su alrededor (10 px) esté seco, al sur del río y con la escena 3 como objeto más cercano: así llegar con
+    # cualquier tolerancia menor que esa deja siempre al aprendiz al otro lado, sin depender de dónde termine cada tramo.
     abrir_nivel(pp, "n1")
-    por_puente, info_puente = caminar_a(pp, "e3")
-    al_sur = not al_norte(rio, posicion(pp))
+    rejilla = pp.evaluate("""() => { const n = CONTENIDO.niveles[0], m = Mapa.de(n), e3 = n.piezas.find(p => p.id === 'e3'), r = [];
+        for (let x = e3.x - 60; x <= e3.x + 60; x += 2) for (let y = e3.y - 60; y <= e3.y + 60; y += 2) if (m.libre(x, y)) r.push([x, y]);
+        const objs = n.piezas.map(p => [p.id, p.x, p.y]).concat(n.estelas.map((e, i) => ['estela' + i, e.x, e.y]), [['altar', n.altar.x, n.altar.y]]);
+        return {r: r, objs: objs, e3: [e3.x, e3.y]}; }""")
+    e3x, e3y = rejilla["e3"]
+
+    def orilla_sur(x, y):
+        d = math.hypot(x - e3x, y - e3y)
+        return (d < 45 and not al_norte(rio, {"x": x, "y": y}) and not sombra_en_agua(rio, x, y)
+                and all(k == "e3" or math.hypot(x - ox, y - oy) > d for k, ox, oy in rejilla["objs"]))
+    buenos = {(x, y) for x, y in rejilla["r"] if orilla_sur(x, y)}
+    seguros = [(x, y) for x, y in buenos
+               if all((x + i, y + j) in buenos for i in range(-10, 11, 2) for j in range(-10, 11, 2) if i * i + j * j <= 100)]
+    meta = min(seguros, key=lambda c: math.hypot(c[0] - e3x, c[1] - e3y)) if seguros else None
+    pp.evaluate(GRABAR_JS)
+    por_puente, info_puente = caminar_a(pp, {"x": meta[0], "y": meta[1]}, alcance=8) if meta else (False, "sin meta en la orilla sur")
+    recorrido = pp.evaluate(PARAR_JS)
+    # Cada cuadro en que los pies del aprendiz están sobre el agua, deben estar sobre el puente.
+    en_agua = [s for s in recorrido if dist_rio(rio, s["x"], s["y"] + SOMBRA[0]) < rio["ancho"] / 2]
+    fuera_en_agua = [s for s in en_agua
+                     if min(dist_seg(s["x"], s["y"] + SOMBRA[0], a, b) for a, b in tramos_puente) > medio_puente + 1]
+    final = posicion(pp)
+    al_sur = not al_norte(rio, final) and not sombra_en_agua(rio, final["x"], final["y"])
     pp.keyboard.press("e")
     pp.wait_for_timeout(80)
     recogida_sur = "e3" in estado(pp)["recogidas"]
     captura(pp, "v040_rio_puente")
     ctx3.close()
+    paso_puente = por_puente and bool(en_agua) and not fuera_en_agua and al_sur and recogida_sur
     registrar("Río", "No se cruza el río fuera de un puente; donde el camino lo cruza hay un puente y por ahí sí se pasa",
-              con_puente != contenido and puentes_publicado == 0 and not mojadas and all(0 <= d <= 14 for d in junto_al_agua)
-              and len(puentes) >= 1 and not cruzo_fuera and por_puente and al_sur and recogida_sur,
+              con_puente != contenido and puentes_publicado == 0 and not mojadas and all(0 <= d <= tope_publicado for d in junto_al_agua)
+              and len(puentes) >= 1 and not cruzo_fuera and all(0 <= d <= tope_sintetico for d in orilla_sintetico) and paso_puente,
               f"publicado: {len(rio_muestras)} posiciones, {len(mojadas)} en el agua, se detuvo a "
-              + "/".join(f"{d:.1f}" for d in junto_al_agua) + " px del agua · "
-              f"con escena al otro lado: puente {puentes}, {len(cruzo_fuera)} cruces fuera de él, "
-              f"cruzó por el puente y la recogió={por_puente and al_sur and recogida_sur} {info_puente}")
+              + "/".join(f"{d:.1f}" for d in junto_al_agua) + f" px del agua (tope {tope_publicado:.1f}) · "
+              f"con escena al otro lado: puente {puentes}, {len(cruzo_fuera)} cruces fuera de él (se detuvo a "
+              + "/".join(f"{d:.1f}" for d in orilla_sintetico) + f" px del agua, tope {tope_sintetico:.1f}) · "
+              f"cruzó hasta {meta}: {len(en_agua)} cuadros sobre el agua, {len(fuera_en_agua)} fuera del puente, "
+              f"al sur={al_sur}, la recogió={recogida_sur} {info_puente}")
 
     # Alcance: búsqueda exhaustiva desde el inicio (misma función del juego) y recorrido real caminando en los 3 niveles
     faltan = [f"{r['nivel']}:{k}" for r in alcance_bfs for k, v in r["objetos"].items() if not v]

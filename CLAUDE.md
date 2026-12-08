@@ -149,6 +149,10 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
   `juego.js`), la nota se cierra al caminar o tras `caja.vence`. Movimiento: se acepta un paso si la invasión queda en 0 o
   disminuye (así se sale de una posición inválida, p. ej. `irA("e3")`). `e2e.py` agrega Cielo, Marco, Río (con contenido
   sintético servido por `route` para probar el puente), Alcance, Inicio, Concordancia y Nota: 27 en total.
+- «Río» es determinista: `sostener_hasta_parar` (espera por cuadros con `PARADO_JS`, no por tiempo), tope de orilla
+  `tope_orilla` = máx(14, 11 + paso máximo por cuadro de cada tanda) y cruce hacia un punto seguro de la orilla sur
+  (`caminar_a` acepta un punto `{x, y}`). Probado con CPU limitada ×6 y ×20 (CDP `Emulation.setCPUThrottlingRate`).
+  Cielo y Marco aún usan `sostener` con tiempo fijo.
 - `tests/resultados/` se conserva con la evidencia de la 0.4.0 (versión que se entrega).
 - `docs/registro_CACP-021.md`: corregidas las líneas 17 (válido = intento 3) y 66 (aceptada en FUE-016), a pedido del equipo.
 
