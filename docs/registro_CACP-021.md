@@ -14,7 +14,7 @@
 | 4 | Recoger las 4 escenas y resolver el acertijo sin pedir otra pista | Nivel 1: 90 puntos; fragmento 1 obtenido y guardado | Correcto: 90 puntos, 1 pista, fragmento guardado |
 | 5 | Terminar el recorrido | Sin logro (d) «recorrido sin pistas» | Correcto: logros a, b y c; (d) no obtenido |
 
-**Resultado de la prueba automática: APROBADA.** Capturas: `tests/resultados/02` a `06`. La ejecución manual válida es el intento 2 (abajo). Registro de eventos: `tests/resultados/registro_eventos.json`.
+**Resultado de la prueba automática: APROBADA.** Capturas: `tests/resultados/02` a `06`. La ejecución manual válida es el intento 3 (abajo); el intento 2 fue no válido y se conserva como antecedente. Registro de eventos: `tests/resultados/registro_eventos.json`.
 
 ## CA/CP-024: un fragmento por nivel y lámina reconstruida
 
@@ -63,4 +63,4 @@ El registro muestra un `partida_nueva` previo, a las 21:54:56, sin ningún otro 
 | Resultado del equipo | ☑ Aprobada en la ejecución del equipo |
 | Evidencia | Clip corto del intento 3 y su TXT, enviados al cliente por Slack |
 
-**Estado de CA/CP-021: ejecución válida enviada al cliente; pendiente de su aceptación.** CA/CP-024: aceptada por el cliente.
+**Estado de CA/CP-021: aceptada por el cliente en FUE-016** (intento 3, juego 0.1.1 · contenido 1.0). CA/CP-024: aceptada por el cliente.

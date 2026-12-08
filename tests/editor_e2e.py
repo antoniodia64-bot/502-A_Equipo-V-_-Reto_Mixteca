@@ -102,6 +102,11 @@ def abrir_juego(nav, contenido_js):
 
 
 def examinar(pg, destino):
+    # Juego v0.4.0: al recoger una pieza se abre un cuadro de diálogo que bloquea al aprendiz; se cierra (tecla E)
+    # antes de la siguiente acción, como haría una persona. No cambia ninguna condición de aprobación.
+    if pg.is_visible("#cuadro.dialogo"):
+        pg.keyboard.press("e")
+        pg.wait_for_timeout(40)
     pg.evaluate(f"RetoMixteca.prueba.irA({json.dumps(destino)})")
     pg.wait_for_timeout(60)
     pg.keyboard.press("e")

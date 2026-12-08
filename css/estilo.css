@@ -90,12 +90,35 @@ button:focus-visible { outline: 4px solid var(--turquesa); outline-offset: 3px; 
 #hud-pistas::before { background: var(--turquesa); border-radius: 50% 50% 50% 0; }
 #hud-total::before { background: var(--amarillo); transform: rotate(45deg); }
 .hud button { padding: 4px 10px; font-size: 13px; box-shadow: 0 2px 0 #000; }
-canvas#lienzo { display: block; width: 100%; height: auto; border: var(--borde); border-top: 0; background: var(--crema); }
+/* v0.4.0: mientras se juega, el nivel ocupa toda la ventana; el lienzo se escala sin deformarse (juego.js, ajustarLienzo) */
+body.jugando { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+body.jugando #app { flex: 1; min-height: 0; width: 100%; max-width: none; padding: 6px 8px 2px; }
+#nivel.activa { display: flex; flex-direction: column; height: 100%; }
+.mision-barra { display: flex; align-items: center; gap: 10px; background: var(--amarillo); border: var(--borde); border-top: 0; padding: 4px 12px; font-weight: 800; font-size: 16px; }
+.mision-icono { width: 14px; height: 14px; background: var(--rojo-ocre); border: 2px solid var(--negro); transform: rotate(45deg); flex: none; }
+.mision-etq { background: var(--negro); color: var(--amarillo); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 2px 8px; }
+.escenario { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 6px 0 0; }
+.marco { position: relative; border: var(--borde); background: var(--crema); flex: none; --escala: 1; }
+canvas#lienzo { display: block; width: 960px; height: 560px; }
 canvas#lienzo:focus { outline: none; }
 canvas#lienzo:focus-visible { outline: 4px solid var(--turquesa); outline-offset: -4px; }
-.mensaje { background: var(--crema); border: var(--borde); border-top: 0; padding: 8px 12px; min-height: 46px; font-size: 14px; }
+/* Cuadro de diálogo inferior, encima del escenario */
+.cuadro { position: absolute; left: 3%; right: 3%; bottom: 4.5%; background: var(--papel); border: 4px solid var(--negro); border-radius: 6px;
+          box-shadow: 0 0 0 3px var(--crema), 0 0 0 6px var(--negro), 6px 8px 0 6px rgba(0,0,0,.35);
+          padding: calc(16px * var(--escala)) calc(20px * var(--escala)) calc(12px * var(--escala)); font-size: calc(16px * var(--escala)); line-height: 1.4; cursor: pointer; }
+.cuadro[hidden] { display: none; }
+.cuadro::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; border-bottom: 2px solid var(--negro); border-radius: 2px 2px 0 0;
+                  background: linear-gradient(90deg, var(--rojo-ocre) 0 25%, var(--amarillo) 25% 50%, var(--rojo-ocre) 50% 75%, var(--amarillo) 75%) 0 0 / 32px 8px repeat-x; }
+.cuadro-nombre { position: absolute; top: calc(-18px * var(--escala)); left: calc(18px * var(--escala)); background: var(--rojo-ocre); color: #fff; border: 3px solid var(--negro);
+                 border-radius: 3px; padding: 1px 12px; font-weight: 800; font-size: calc(15px * var(--escala)); box-shadow: 0 3px 0 var(--negro); }
+.cuadro-nombre:empty { display: none; }
+.cuadro-sigue { position: absolute; right: 12px; bottom: 6px; font-size: calc(12px * var(--escala)); font-weight: 800; animation: sigue 1s ease-in-out infinite; }
+@keyframes sigue { 50% { transform: translateY(3px); } }
+.cuadro.nota { pointer-events: none; left: 18%; right: 18%; bottom: 3%; background: rgba(255,248,230,.93); border-width: 3px; box-shadow: 4px 5px 0 rgba(0,0,0,.3);
+               padding: calc(8px * var(--escala)) calc(14px * var(--escala)); font-size: calc(14px * var(--escala)); }
+.cuadro.nota::before, .cuadro.nota .cuadro-nombre, .cuadro.nota .cuadro-sigue { display: none; }
 .mensaje .tipo { display: inline-block; font-size: 11px; font-weight: 700; color: var(--negro); background: var(--amarillo); border: 2px solid var(--negro); border-radius: 2px; padding: 0 5px; margin-left: 6px; }
-.ayuda { font-size: 12px; color: var(--crema-2); text-align: center; }
+.ayuda { font-size: 12px; color: var(--crema-2); text-align: center; margin: 4px 0; }
 
 /* Capas: acertijo, pistas, diálogos, registro */
 .capa { position: fixed; inset: 0; background: rgba(27,21,17,.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }

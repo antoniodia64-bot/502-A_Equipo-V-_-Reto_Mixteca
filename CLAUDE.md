@@ -13,7 +13,7 @@ Tres niveles consecutivos: n1 Apoala, n2 Tilantongo, n3 Yanhuitlán. En cada uno
 y resuelve un acertijo para obtener un fragmento de una misma lámina. La pantalla final reúne los 3 fragmentos y
 reconstruye la lámina (recreación ficticia, se avisa en pantalla).
 
-Versión actual: **juego 0.3.1 · contenido 1.1** (versión entregada en la entrega final). Publicado en GitHub Pages:
+Versión actual: **juego 0.4.0 · contenido 1.1** (CAM-019; será la versión entregada). La 0.3.1 tiene la etiqueta `v0.3.1`. Publicado en GitHub Pages:
 https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 
 ## Decisión técnica (CAM-017, aprobada por el cliente en FUE-017)
@@ -27,7 +27,8 @@ https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 | Archivo | Responsabilidad |
 |---|---|
 | `index.html`, `css/estilo.css` | Pantallas e interfaz (estilo códice: colores planos, contornos negros, grecas; fondo café oscuro). El editor reutiliza el CSS y pone su propio fondo crema |
-| `js/dibujo.js` | Dibujo estilo códice solo con canvas (objeto `Dibujo`): fondo por nivel (cielo, cerros-glifo, ambiente; se pinta una vez y se guarda en caché), estelas, altar, piezas, aprendiz animado, etiquetas, miniaturas, iconos y lámina final. El tono de n3 (ocre) se define aquí, no en `contenido.js` |
+| `js/mapa.js` | Geometría pura (objeto `Mapa`): zona caminable (horizonte `HORIZONTE`, marco `AREA`, río, puentes, obstáculos sólidos), `INICIO` (70, 230), caminos (árbol mínimo con tramos recto/L/Z; puente donde cruzan el río). `Mapa.de(nivel)` → `{obstaculos, rios, caminos, puentes, invasion(x,y), libre(x,y)}`, en caché. La usan `juego.js` (colisión) y `dibujo.js` |
+| `js/dibujo.js` | Dibujo estilo códice solo con canvas (objeto `Dibujo`): fondo por nivel (cielo, cerros-glifo, caminos, ambiente; se pinta una vez por tamaño y se guarda en caché), estelas, altar, piezas, aprendiz animado en 4 direcciones, globo «E», miniaturas, iconos y lámina final. El tono de n3 (ocre) se define aquí, no en `contenido.js` |
 | `js/contenido.js` | Archivo de contenido con versión `mayor.menor`: niveles, piezas, acertijos (con `dificultad` baja/media/alta, solo informativa), 3 pistas por acertijo, `recursos` por nivel, fragmentos, tipo de contenido (hecho / adaptación / ficción) |
 | `js/reglas.js` | Reglas puras, sin navegador (objeto `Reglas`): puntaje, pistas, logros, total, evaluar respuesta, compatibilidad de versión |
 | `js/validacion.js` | Validación pura del contenido (objeto `Validacion`): RN-004, ERR-005, ERR-006 y versión siguiente (SRS 3.9). La usan el editor y las pruebas |
@@ -65,7 +66,7 @@ API de prueba expuesta: `window.RetoMixteca = { version, estado(), prueba: { pos
 ```
 node tests/reglas.test.js       # 12 pruebas de reglas
 node tests/validacion.test.js   # 24 pruebas de validación del contenido
-python tests/e2e.py             # 15 pruebas del juego en navegador
+python tests/e2e.py             # 27 pruebas del juego en navegador
 python tests/editor_e2e.py      # 5 pruebas de aceptación del editor en navegador
 ```
 
@@ -133,10 +134,29 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
     una apertura del acertijo de 69 ms en la ejecución 3.
 - Etiqueta anotada `v0.3.1` («Versión entregada · Entrega final») sobre el commit de esta medición.
 
+## Hecho en v0.4.0 (CAM-019)
+
+- Rediseño de presentación y navegación, sin cambiar reglas, puntajes, guardado, `contenido.js`, `window.RetoMixteca`
+  ni ids: lienzo escalado a la ventana (`ajustarLienzo` en `juego.js`; coordenadas lógicas siguen en 960 × 560; el
+  fondo se cachea por `factor` de resolución), aprendiz en 4 direcciones (`anim.dir` = abajo/arriba/izquierda/derecha),
+  caminos calculados de las posiciones (`Dibujo.caminos`), barra de misión (`#mision-actual`), globo «E»
+  (`Dibujo.globo`) y cuadro inferior `#cuadro` (`#cuadro-nombre` + `#mensaje`): modo `dialogo` bloquea y se cierra con
+  E/espacio/Enter/Escape/clic; modo `nota` no bloquea (introducción, avisos breves).
+- Las pruebas que simulan al jugador cierran `#cuadro.dialogo` antes de la siguiente acción (`e2e.py`, `editor_e2e.py`,
+  `rendimiento.py`). `e2e.py` agrega Lienzo, Direcciones, Caminos, Diálogo y Misión.
+- Correcciones tras jugarla (siguen en 0.4.0, no publicada): zonas no caminables en `js/mapa.js` (cielo, marco, río salvo
+  puente), inicio en el pasto (`Mapa.INICIO`, no en `contenido.js`), artículo correcto en la misión (`PLURALES` en
+  `juego.js`), la nota se cierra al caminar o tras `caja.vence`. Movimiento: se acepta un paso si la invasión queda en 0 o
+  disminuye (así se sale de una posición inválida, p. ej. `irA("e3")`). `e2e.py` agrega Cielo, Marco, Río (con contenido
+  sintético servido por `route` para probar el puente), Alcance, Inicio, Concordancia y Nota: 27 en total.
+- `tests/resultados/` se conserva con la evidencia de la 0.4.0 (versión que se entrega).
+- `docs/registro_CACP-021.md`: corregidas las líneas 17 (válido = intento 3) y 66 (aceptada en FUE-016), a pedido del equipo.
+
 ## Siguiente pendiente
 
-Nada pendiente de FUE-018. Al cambiar el juego, sube `VERSION_JUEGO`, anótalo en el README y, si se publica una
-versión nueva para la demo, vuelve a ejecutar `tests/rendimiento.py` sobre ella.
+- Tras el push de la 0.4.0 (lo pide el equipo), medir REN-001 y REN-002 sobre la versión publicada con
+  `tests/rendimiento.py` y actualizar README y esta guía con la medición vigente.
+- Al cambiar el juego, sube `VERSION_JUEGO` y anótalo en el README.
 
 ## Forma de trabajar
 

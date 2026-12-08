@@ -162,6 +162,11 @@ class Medidor:
 
 
 def ir_a(pg, destino):
+    # Juego v0.4.0: al recoger una pieza se abre un cuadro de diálogo que bloquea al aprendiz. Se cierra (tecla E) antes
+    # de ir al siguiente objeto, como haría una persona; este cierre no se mide.
+    if pg.is_visible("#cuadro.dialogo"):
+        pg.keyboard.press("e")
+        pg.wait_for_timeout(100)
     pg.evaluate(f"RetoMixteca.prueba.irA({json.dumps(destino)})")
     pg.wait_for_timeout(100)
 

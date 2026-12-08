@@ -6,11 +6,11 @@
 (function () {
   "use strict";
 
-  var VERSION_JUEGO = "0.3.1";
-  var C = window.CONTENIDO, R = window.Reglas, G = window.Guardado, D = window.Dibujo;
+  var VERSION_JUEGO = "0.4.0";
+  var C = window.CONTENIDO, R = window.Reglas, G = window.Guardado, D = window.Dibujo, M = window.Mapa;
   var VERSION = "juego " + VERSION_JUEGO + " · contenido " + C.version;
   var IDS = C.niveles.map(function (n) { return n.id; });
-  var ANCHO = 960, ALTO = 560, RADIO = 14, VELOCIDAD = 190, ALCANCE = 60;
+  var ANCHO = 960, ALTO = 560, VELOCIDAD = 190, ALCANCE = 60;
   var TIPOS = { hecho: "Hecho documentado (en revisión)", adaptacion: "Adaptación visual del equipo", ficcion: "Ficción narrativa" };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -20,20 +20,57 @@
   var progreso = null;          // DAT-001 (se guarda)
   var cargaInicial = null;      // resultado de Guardado.cargar() al abrir la página
   var nivel = null;             // contenido del nivel en curso
+  var mapa = null;              // por dónde se puede caminar en el nivel (js/mapa.js)
   var recogidas = [];           // piezas recogidas en el nivel (no se guardan, CAM-010)
   var colocadas = [];           // piezas colocadas en las casillas del acertijo
   var elegida = null;           // pieza seleccionada en el acertijo
   var jugador = { x: 80, y: 120 };
-  var anim = { dir: 1, fase: 0, caminando: false };   // solo para dibujar al aprendiz (no afecta el juego)
+  var anim = { dir: "abajo", fase: 0, caminando: false };   // solo para dibujar al aprendiz (no afecta el juego)
   var teclas = {};
   var pantalla = "inicio";      // inicio | nivel | final
   var t0 = 0, pulso = 0;
+  var caja = { modo: null, vence: 0 };   // cuadro inferior: null | "nota" (no bloquea) | "dialogo" (bloquea)
+  var factor = 1;               // píxeles reales del lienzo por unidad del escenario (960 × 560)
 
   // ---------- Utilidades ----------
   function mostrarPantalla(id) {
     pantalla = id;
     ["inicio", "nivel", "final"].forEach(function (p) { $(p).classList.toggle("activa", p === id); });
-    if (id === "nivel") lienzo.focus();
+    document.body.classList.toggle("jugando", id === "nivel");
+    if (id === "nivel") { ajustarLienzo(); lienzo.focus(); }
+  }
+
+  // v0.4.0: el lienzo ocupa el espacio disponible sin deformarse (misma proporción 960:560) y su memoria se ajusta a la
+  // densidad de la pantalla para que se vea nítido. El juego sigue usando coordenadas de 960 × 560.
+  function ajustarLienzo() {
+    if (pantalla !== "nivel") return;
+    var esc = $("escenario"), borde = 6;
+    var w = esc.clientWidth - borde, h = esc.clientHeight - 6 - borde;   // 6: margen superior del escenario
+    if (w <= 0 || h <= 0) return;
+    var escala = Math.min(w / ANCHO, h / ALTO);
+    var cw = Math.floor(ANCHO * escala), ch = Math.round(cw * ALTO / ANCHO);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
+    lienzo.style.width = cw + "px"; lienzo.style.height = ch + "px";
+    $("marco").style.setProperty("--escala", Math.max(.8, escala).toFixed(3));
+    if (lienzo.width !== pw || lienzo.height !== ph) { lienzo.width = pw; lienzo.height = ph; }
+    factor = pw / ANCHO;
+  }
+
+  // ---------- Cuadro de diálogo inferior (v0.4.0) ----------
+  function cuadroAbierto() { return caja.modo === "dialogo"; }
+  function decir(nombre, html) {
+    $("cuadro-nombre").textContent = nombre;
+    $("mensaje").innerHTML = html;
+    $("cuadro").className = "cuadro dialogo";
+    $("cuadro").hidden = false;
+    caja.modo = "dialogo";
+    teclas = {};
+  }
+  function cerrarCuadro() {
+    $("cuadro").hidden = true;
+    caja.modo = null;
+    if (pantalla === "nivel" && !capaAbierta()) lienzo.focus();
   }
   function capaAbierta() {
     return ["acertijo", "pistas", "dialogo", "registro"].some(function (id) { return !$(id).hidden; });
@@ -43,7 +80,21 @@
   function nivelPorId(id) { return C.niveles.filter(function (n) { return n.id === id; })[0]; }
   function indiceNivel(id) { return IDS.indexOf(id); }
 
-  function mensaje(html) { $("mensaje").innerHTML = html; }
+  /**
+   * Nota breve en el cuadro inferior (introducción del nivel, avisos), sin bloquear al aprendiz. Para no tapar el
+   * escenario, se oculta en cuanto el jugador empieza a caminar o, si no se mueve, al terminar un tiempo de lectura
+   * (0.3 s por palabra, mínimo 6 s).
+   */
+  function mensaje(html) {
+    if (cuadroAbierto()) return;   // no reemplaza un diálogo abierto
+    $("cuadro-nombre").textContent = "";
+    $("mensaje").innerHTML = html;
+    $("cuadro").className = "cuadro nota";
+    $("cuadro").hidden = false;
+    caja.modo = "nota";
+    var palabras = $("mensaje").textContent.trim().split(/\s+/).length;
+    caja.vence = performance.now() + Math.max(6000, palabras * 300);
+  }
 
   function dialogo(titulo, texto, botones) {
     $("dl-titulo").textContent = titulo;
@@ -170,9 +221,11 @@
     recogidas = [];
     colocadas = nivel.acertijo.casillas.map(function () { return null; });
     elegida = null;
-    jugador = { x: 70, y: 110 };
-    anim = { dir: 1, fase: 0, caminando: false };
+    mapa = M.de(nivel);
+    jugador = { x: M.INICIO.x, y: M.INICIO.y };   // sobre el pasto, debajo del horizonte (js/mapa.js)
+    anim = { dir: "abajo", fase: 0, caminando: false };
     pistasCompletado = null;
+    cerrarCuadro();
     mostrarPantalla("nivel");
     actualizarHud();
     mensaje("<b>" + nivel.nombre + ".</b> " + nivel.introduccion);
@@ -189,24 +242,27 @@
     $("hud-pistas").textContent = "Pistas usadas: " + n + " (" + R.puntaje(n) + " pts posibles)";
     $("hud-total").textContent = "Total: " + R.total(progreso, IDS) + " pts";
     $("btn-pistas").textContent = "Pistas (" + (R.MAX_PISTAS - n) + ")";
+    actualizarMision();
   }
 
-  function solidos() {
-    var s = [];
-    nivel.decoracion.forEach(function (d) {
-      if (!d.solido) return;
-      if (d.t === "arbol") s.push({ x: d.x - 30, y: d.y - 30, w: 60, h: 70 });
-      else s.push({ x: d.x, y: d.y, w: d.w, h: d.h });
-    });
-    return s;
+  // ---------- Barra de misión (v0.4.0): qué hacer ahora ----------
+  // Artículo y plural según el nombre de las piezas del nivel: «las escenas», «los glifos», «las inscripciones».
+  var PLURALES = { escena: "las escenas", glifo: "los glifos", "inscripción": "las inscripciones" };
+  function piezasConArticulo() {
+    var pref = (nivel.piezas[0] && nivel.piezas[0].nombre.split(":")[0] || "").trim().toLowerCase();
+    return PLURALES[pref] || "las piezas";
   }
-
-  function choca(x, y) {
-    if (x < RADIO || y < RADIO || x > ANCHO - RADIO || y > ALTO - RADIO) return true;
-    return solidos().some(function (r) {
-      var cx = Math.max(r.x, Math.min(x, r.x + r.w)), cy = Math.max(r.y, Math.min(y, r.y + r.h));
-      return (x - cx) * (x - cx) + (y - cy) * (y - cy) < RADIO * RADIO;
-    });
+  function textoMision() {
+    var s = piezasConArticulo();
+    if (pistasCompletado !== null) return "¡Fragmento recuperado!";
+    if (!$("acertijo").hidden) return "Ordena " + s + " en el códice";
+    if (recogidas.length < nivel.piezas.length) return "Recoge " + s + " " + recogidas.length + "/" + nivel.piezas.length;
+    return "Lleva " + s + " al códice";
+  }
+  function actualizarMision() {
+    if (!nivel) return;
+    var t = textoMision();
+    if ($("mision-actual").textContent !== t) $("mision-actual").textContent = t;
   }
 
   function interactivos() {
@@ -230,15 +286,15 @@
     if (!obj) { mensaje("No hay nada que examinar aquí. Acércate a lo que brilla."); return; }
     if (obj.tipo === "pieza") {
       recogidas.push(obj.dato.id);
-      mensaje("<b>Recogiste: " + obj.dato.nombre + ".</b> " + obj.dato.texto + '<span class="tipo">' + TIPOS[obj.dato.tipo] + "</span>");
+      decir(obj.dato.nombre, "<b>Recogiste: " + obj.dato.nombre + ".</b> " + obj.dato.texto + '<span class="tipo">' + TIPOS[obj.dato.tipo] + "</span>");
       G.anotar("pieza_recogida", nivel.id + ": " + obj.dato.id + " (" + recogidas.length + "/" + nivel.piezas.length + ")");
       actualizarHud();
     } else if (obj.tipo === "estela") {
-      mensaje("<b>Estela.</b> " + obj.dato.texto + '<span class="tipo">' + TIPOS[obj.dato.tipo] + "</span>");
+      decir("Estela", obj.dato.texto + '<span class="tipo">' + TIPOS[obj.dato.tipo] + "</span>");
     } else if (obj.tipo === "altar") {
       var faltan = nivel.piezas.length - recogidas.length;
       if (faltan > 0) {
-        mensaje("<b>El códice.</b> Te " + (faltan === 1 ? "falta 1 pieza" : "faltan " + faltan + " piezas") + " para armar la respuesta. Sigue explorando.");
+        decir("El códice", "Te " + (faltan === 1 ? "falta 1 pieza" : "faltan " + faltan + " piezas") + " para armar la respuesta. Sigue explorando.");
         G.anotar("acertijo_sin_piezas", nivel.id + ": faltan " + faltan);
       } else {
         abrirAcertijo();
@@ -453,14 +509,16 @@
   // ---------- Dibujo ----------
   // El fondo (suelo, horizonte, decoración y ambiente) se pinta una vez y se reutiliza (js/dibujo.js).
   function dibujar() {
-    ctx.drawImage(D.fondo(nivel, ANCHO, ALTO), 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(D.fondo(nivel, ANCHO, ALTO, factor), 0, 0, lienzo.width, lienzo.height);
+    ctx.setTransform(lienzo.width / ANCHO, 0, 0, lienzo.height / ALTO, 0, 0);
     var cerca = cercano();
     nivel.estelas.forEach(function (e) { D.estela(ctx, e, cerca && cerca.tipo === "estela" && cerca.dato === e); });
     D.altar(ctx, nivel.altar, cerca && cerca.tipo === "altar");
     nivel.piezas.forEach(function (p) { if (recogidas.indexOf(p.id) === -1) D.pieza(ctx, p, pulso); });
     D.aprendiz(ctx, jugador.x, jugador.y, anim.dir, anim.fase, anim.caminando);
-    if (cerca && !capaAbierta()) {
-      D.etiqueta(ctx, cerca, cerca.tipo === "pieza" ? "recoger" : cerca.tipo === "estela" ? "leer" : "abrir el códice");
+    if (cerca && !capaAbierta() && !cuadroAbierto()) {
+      D.globo(ctx, cerca, cerca.tipo === "pieza" ? "recoger" : cerca.tipo === "estela" ? "leer" : "abrir", pulso);
     }
   }
 
@@ -470,20 +528,32 @@
     t0 = t; pulso += dt;
     if (pantalla === "nivel" && nivel) {
       anim.caminando = false;
-      if (!capaAbierta()) {
+      if (!capaAbierta() && !cuadroAbierto()) {
         var dx = (teclas.derecha ? 1 : 0) - (teclas.izquierda ? 1 : 0);
         var dy = (teclas.abajo ? 1 : 0) - (teclas.arriba ? 1 : 0);
         if (dx || dy) {
           var x0 = jugador.x, y0 = jugador.y;
           var len = Math.hypot(dx, dy), nx = jugador.x + dx / len * VELOCIDAD * dt, ny = jugador.y + dy / len * VELOCIDAD * dt;
-          if (!choca(nx, jugador.y)) jugador.x = nx;
-          if (!choca(jugador.x, ny)) jugador.y = ny;
+          // Solo se camina por el área permitida (js/mapa.js): dentro del marco, debajo del horizonte, sin atravesar
+          // obstáculos ni el agua (salvo por un puente). Cada eje por separado, para deslizarse junto a un borde.
+          // Si el aprendiz ya estaba en un lugar no permitido, puede moverse hacia donde la invasión disminuye.
+          var antes = mapa.invasion(jugador.x, jugador.y), vx = mapa.invasion(nx, jugador.y);
+          if (vx === 0 || vx < antes) { jugador.x = nx; antes = vx; }
+          var vy = mapa.invasion(jugador.x, ny);
+          if (vy === 0 || vy < antes) jugador.y = ny;
+          // hacia dónde mira: en diagonal conserva la dirección si es uno de los dos ejes; si no, gana la horizontal
+          var h = dx > 0 ? "derecha" : dx < 0 ? "izquierda" : null, v = dy > 0 ? "abajo" : dy < 0 ? "arriba" : null;
+          if (h && v) { if (anim.dir !== h && anim.dir !== v) anim.dir = h; } else anim.dir = h || v;
           // animación al caminar: solo si de verdad se movió (no contra un obstáculo)
           var avance = Math.hypot(jugador.x - x0, jugador.y - y0);
-          if (dx) anim.dir = dx > 0 ? 1 : -1;
-          if (avance > 0) { anim.caminando = true; anim.fase += avance * 0.16; }
+          if (avance > 0) {
+            anim.caminando = true; anim.fase += avance * 0.16;
+            if (caja.modo === "nota") cerrarCuadro();   // la nota se va en cuanto el jugador empieza a caminar
+          }
         }
       }
+      if (caja.modo === "nota" && t > caja.vence) cerrarCuadro();   // o al terminar su tiempo de lectura
+      actualizarMision();
       dibujar();
     }
     requestAnimationFrame(cuadro);
@@ -491,8 +561,18 @@
 
   var MAPA = { ArrowUp: "arriba", KeyW: "arriba", ArrowDown: "abajo", KeyS: "abajo", ArrowLeft: "izquierda", KeyA: "izquierda", ArrowRight: "derecha", KeyD: "derecha" };
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { ["acertijo", "pistas", "registro"].forEach(function (id) { if (!$(id).hidden) cerrar(id); }); return; }
+    if (e.key === "Escape") {
+      ["acertijo", "pistas", "registro"].forEach(function (id) { if (!$(id).hidden) cerrar(id); });
+      if (cuadroAbierto() && !capaAbierta()) cerrarCuadro();
+      return;
+    }
     if (pantalla !== "nivel" || capaAbierta()) return;
+    // Con el cuadro de diálogo abierto, el aprendiz no se mueve ni interactúa: E, espacio o Enter lo cierran.
+    if (cuadroAbierto()) {
+      if (e.code === "KeyE" || e.code === "Space" || e.code === "Enter") { e.preventDefault(); if (!e.repeat) cerrarCuadro(); }
+      else if (MAPA[e.code]) e.preventDefault();
+      return;
+    }
     if (MAPA[e.code]) { teclas[MAPA[e.code]] = true; e.preventDefault(); }
     if (e.code === "KeyE" || e.code === "Space" || e.code === "Enter") { e.preventDefault(); interactuar(cercano()); }
     if (e.code === "KeyH") abrirPistas();
@@ -500,7 +580,9 @@
   document.addEventListener("keyup", function (e) { if (MAPA[e.code]) teclas[MAPA[e.code]] = false; });
   window.addEventListener("blur", function () { teclas = {}; });
 
+  $("cuadro").addEventListener("click", function () { if (cuadroAbierto()) cerrarCuadro(); });
   lienzo.addEventListener("click", function (e) {
+    if (cuadroAbierto()) { cerrarCuadro(); return; }
     var r = lienzo.getBoundingClientRect();
     var x = (e.clientX - r.left) * ANCHO / r.width, y = (e.clientY - r.top) * ALTO / r.height;
     var obj = interactivos().filter(function (o) { return Math.hypot(o.x - x, o.y - y) < 28; })[0];
@@ -524,7 +606,8 @@
   $("rg-cerrar").addEventListener("click", function () { cerrar("registro"); });
   $("rg-descargar").addEventListener("click", descargarRegistro);
   $("rg-borrar").addEventListener("click", function () { G.borrarRegistro(); abrirRegistro(); });
-  window.addEventListener("resize", function () { if (!$("acertijo").hidden) dibujarRuta(); });
+  window.addEventListener("resize", function () { ajustarLienzo(); if (!$("acertijo").hidden) dibujarRuta(); });
+  if (window.ResizeObserver) new ResizeObserver(ajustarLienzo).observe($("escenario"));
 
   // ---------- Arranque ----------
   cargaInicial = G.cargar();

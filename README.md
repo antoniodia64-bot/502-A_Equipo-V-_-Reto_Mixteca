@@ -7,7 +7,9 @@ Videojuego web 2D del Equipo V (502-A, Ingeniería de Software). El jugador recu
 Abre `index.html` en Chrome. No necesita instalación ni internet.
 
 - Flechas o W A S D: moverse.
-- E, espacio o clic (estando cerca): examinar lo que brilla, leer estelas y abrir el códice.
+- E, espacio o clic (estando cerca): examinar lo que brilla, leer estelas y abrir el códice. Un globo con la «E» aparece sobre el objeto cercano.
+- El texto aparece en un cuadro en la parte inferior del escenario; se cierra con E, espacio o clic. Mientras está abierto, el personaje no se mueve.
+- La barra de misión, arriba del escenario, dice qué hacer ahora. Los caminos con huellas llevan a las piezas, las estelas y el códice.
 - H: pistas. Hay 3 por acertijo; cada pista nueva descuenta 10 puntos de ese nivel.
 
 ## Qué incluye esta versión
@@ -24,7 +26,9 @@ También: niveles 2 y 3 jugables, un fragmento por nivel y pantalla final con la
 
 ## Rendimiento (REN-001 y REN-002)
 
-Medido el 2026-12-08 sobre la **versión 0.3.1** publicada en GitHub Pages, que es la versión entregada y la de la demo. Se usó Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11), con el Wi-Fi de casa y la laptop conectada a corriente. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
+> **Pendiente:** medir la versión 0.4.0 cuando esté publicada en GitHub Pages. Las cifras de abajo son de la 0.3.1.
+
+Medido el 2026-12-08 sobre la **versión 0.3.1** publicada en GitHub Pages. Se usó Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11), con el Wi-Fi de casa y la laptop conectada a corriente. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
 
 | Requisito | Meta | Medido (5 ejecuciones) | Cumple |
 | --- | --- | --- | --- |
@@ -78,6 +82,25 @@ Para cambiar la carpeta, usa `-Destino "C:\ruta\carpeta"`. Si la carpeta ya exis
 
 ## Versiones
 
+- **Juego 0.4.0 · contenido 1.1 · CAM-019: rediseño de presentación y navegación.**
+  - **Motivo:** el escenario se veía pequeño y no siempre quedaba claro qué hacer ni a dónde ir. Se toman convenciones generales de los juegos de rol con vista desde arriba (pantalla amplia, personaje en cuatro direcciones, objetivo visible, cuadro de diálogo). No se copia la apariencia, los personajes ni la interfaz de ningún juego existente, y se conserva el estilo códice.
+  - **Pantalla más grande:** el escenario ocupa la mayor parte de la ventana, conserva su proporción y se dibuja a la resolución real de la pantalla para verse nítido. El juego sigue usando las mismas coordenadas, así que no cambian las posiciones del contenido.
+  - **Personaje en 4 direcciones:** de frente al caminar hacia abajo, de espaldas hacia arriba y de perfil a los lados, con animación de caminar en cada dirección.
+  - **Navegación:**
+    - Caminos con huellas que unen el inicio con las piezas, las estelas y el códice. Se calculan a partir de las posiciones del contenido, sin modificarlo.
+    - Barra de misión siempre visible, por ejemplo «Recoge las escenas 2/4» o «Lleva las escenas al códice».
+    - Globo «E» sobre el objeto cercano.
+  - **Cuadro de diálogo:** al recoger una pieza, leer una estela o tocar el códice sin todas las piezas, el texto aparece en un cuadro inferior con el nombre del objeto. Se cierra con E, espacio o clic, y mientras está abierto el personaje no se mueve. La introducción del nivel y los avisos breves aparecen como nota que no bloquea.
+  - **No cambian:** reglas, puntajes, guardado, `js/contenido.js`, `window.RetoMixteca` ni los identificadores que usan las pruebas. El dibujo sigue sin imágenes externas.
+  - **Pruebas que lo respaldan:** `tests/e2e.py` pasa de 15 a 20 comprobaciones. Las nuevas son «Lienzo», «Direcciones», «Caminos», «Diálogo» y «Misión», y las capturas están en `tests/resultados/`.
+  - **Cambio en pruebas existentes:** los ayudantes que simulan al jugador cierran el cuadro de diálogo (tecla E) antes de la siguiente acción, como haría una persona. Esto aplica a `examinar` y `pedir_pista` en `tests/e2e.py`, a `examinar` en `tests/editor_e2e.py` y a `ir_a` en `tests/rendimiento.py`, donde el cierre no se mide. Sin este ajuste, la siguiente «E» cerraría el cuadro en lugar de recoger la otra pieza. No cambia ninguna condición de aprobación.
+  - **Correcciones tras jugarla (misma versión 0.4.0, aún sin publicar):**
+    - **Zonas no caminables** (`js/mapa.js`, nuevo): el aprendiz no entra a la franja de cielo y cerros, no sale del marco del escenario y no cruza el río salvo por un puente. Los puentes se dibujan donde un camino cruza el río; con el contenido actual ningún camino lo cruza, así que no hay puentes. El juego y el dibujo usan la misma geometría.
+    - **Inicio:** el aprendiz empieza sobre el pasto, debajo del horizonte, en (70, 230), y ahí empiezan los caminos. El inicio se define en el código del juego, no en `contenido.js`.
+    - **Concordancia en la barra de misión:** «las escenas», «los glifos», «las inscripciones», en sus tres frases (Recoge…, Lleva… al códice, Ordena… en el códice).
+    - **Nota de introducción:** desaparece al empezar a caminar o, sin moverse, tras unos segundos (según su largo, mínimo 6 s).
+    - **Pruebas nuevas en `tests/e2e.py` (de 20 a 27):** «Cielo», «Marco», «Río» (incluye un contenido de prueba con una escena al otro lado del río, servido solo durante la prueba, para comprobar el puente), «Alcance» (búsqueda en el mapa y recorrido real con flechas y E de los tres niveles), «Inicio», «Concordancia» y «Nota».
+  - **Resultado (2026-12-08):** reglas 12 de 12, validación 24 de 24, juego 27 de 27 y editor 5 de 5.
 - **Juego 0.3.1 · contenido 1.1.** Corrección visual: al completar un nivel, el HUD conserva las pistas usadas en ese nivel (por ejemplo «Pistas usadas: 1 (90 pts posibles)») mientras se muestra «¡Recuperaste un fragmento!». Se reinicia al pulsar «Ir al siguiente nivel». No cambian reglas, puntajes ni lo que se guarda. `tests/e2e.py` tiene una comprobación nueva para esto (prueba «HUD»).
 - **Juego 0.3.0 · contenido 1.1** (FUE-018).
   - **Nuevo diseño visual inspirado en los códices mixtecos**, dibujado con canvas y CSS, sin imágenes externas (RES-003): colores planos, contornos negros gruesos y grecas.
@@ -100,7 +123,8 @@ Para cambiar la carpeta, usa `-Destino "C:\ruta\carpeta"`. Si la carpeta ya exis
 | `js/reglas.js` | Reglas del juego, sin dependencias del navegador |
 | `js/guardado.js` | Guardado en el navegador y registro de eventos |
 | `js/juego.js` | Exploración, acertijos, pistas, fin de nivel y final |
-| `js/dibujo.js` | Dibujo estilo códice (escenarios, personaje, piezas, iconos, lámina final), solo canvas |
+| `js/mapa.js` | Geometría del escenario: zona caminable (horizonte, marco, río, puentes, obstáculos), inicio y caminos; sin dependencias del navegador |
+| `js/dibujo.js` | Dibujo estilo códice (escenarios, caminos, personaje en 4 direcciones, piezas, globo «E», iconos, lámina final), solo canvas |
 | `js/validacion.js` | Validación del contenido (RN-004, ERR-005, ERR-006), sin dependencias del navegador |
 | `editor/` | Editor de contenido: herramienta interna, no forma parte del juego publicado |
 | `herramientas/preparar_demo.ps1` | Crea una copia de demostración del juego con un contenido exportado, sin tocar el repositorio |

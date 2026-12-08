@@ -1,5 +1,7 @@
 /*
- * Dibujo del juego (v0.3.0): estilo inspirado en los códices mixtecos.
+ * Dibujo del juego (v0.4.0): estilo inspirado en los códices mixtecos.
+ * v0.4.0: fondo a la resolución real de la pantalla, caminos con huellas y puentes, aprendiz en 4 direcciones y
+ * globo «E». La geometría (horizonte, inicio, caminos, puentes) viene de js/mapa.js, que se carga antes.
  * Colores planos (rojo ocre, amarillo, turquesa, negro), contornos negros gruesos y figuras estilizadas.
  * Todo se dibuja con canvas, sin imágenes ni bibliotecas (RES-003).
  *
@@ -19,7 +21,8 @@
   var SUELO = { n3: "#dcb98b" };
   var CIELO = { n1: "#d3ebe4", n2: "#f6e7bd", n3: "#f4e0bd" };
   var CERRO = { n1: ["#7fa95a", "#5d8a3a"], n2: ["#d3ad62", "#b98d43"], n3: ["#c99b68", "#a87a4f"] };
-  var HORIZONTE = 86;   // línea donde termina el cielo y empieza el suelo
+  var M = global.Mapa;            // geometría del escenario (js/mapa.js): horizonte, inicio, caminos y puentes
+  var HORIZONTE = M.HORIZONTE;    // línea donde termina el cielo y empieza el suelo
   var cache = {};
 
   // ---------- utilidades ----------
@@ -247,7 +250,7 @@
     return dmin;
   }
   function zonasOcupadas(nivel) {
-    var rects = [], circulos = [{ x: 70, y: 110, r: 46 }];  // punto de inicio del aprendiz
+    var rects = [], circulos = [{ x: M.INICIO.x, y: M.INICIO.y, r: 46 }];  // punto de inicio del aprendiz
     nivel.piezas.forEach(function (p) { rects.push([p.x - 50, p.y - 96, 100, 140]); });       // pieza y su etiqueta «E»
     nivel.estelas.forEach(function (e) { rects.push([e.x - 40, e.y - 104, 80, 140]); });     // estela, vírgula y etiqueta
     rects.push([nivel.altar.x - 80, nivel.altar.y - 104, 160, 170]);                          // códice, nombre y etiqueta
@@ -256,10 +259,11 @@
       else if (d.t === "templo") rects.push([d.x - 34, d.y - 50, d.w + 68, d.h + 80]);
       else if (d.t !== "rio") rects.push([d.x - 16, d.y - 16, d.w + 32, d.h + 32]);
     });
-    return { rects: rects, circulos: circulos, puestos: [] };
+    return { rects: rects, circulos: circulos, puestos: [], caminos: segmentosCaminos(nivel) };
   }
   function libre(z, nivel, x, y, r, enRio) {
     if (x < 34 + r || x > 926 - r || y < HORIZONTE + 18 + r || y > 530 - r * .6) return false;
+    if (z.caminos && z.caminos.some(function (s) { return distanciaSegmento(x, y, s[0], s[1]) < r + 14; })) return false;   // no tapar los caminos
     if (z.rects.some(function (q) { return x + r > q[0] && x - r < q[0] + q[2] && y + r > q[1] && y - r < q[1] + q[3]; })) return false;
     if (z.circulos.concat(z.puestos).some(function (c) { return Math.hypot(c.x - x, c.y - y) < c.r + r; })) return false;
     var dr = distanciaRio(nivel, x, y);
@@ -305,7 +309,7 @@
     }
   }
 
-  // Hierba y huellas del camino (en los códices, los viajes se marcan con huellas)
+  // Hierba del suelo (las huellas ahora van sobre los caminos)
   function textura(ctx, nivel, W, H) {
     var r = aleatorio(semillaDe(nivel.id + "hierba"));
     var tono = nivel.id === "n3" ? "rgba(124,84,48,.35)" : "rgba(63,106,39,.5)";
@@ -314,20 +318,80 @@
       ctx.strokeStyle = tono; ctx.lineWidth = 2; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x - 6, y - 7); ctx.moveTo(x, y); ctx.lineTo(x, y - 9); ctx.moveTo(x + 4, y); ctx.lineTo(x + 6, y - 7); ctx.stroke();
     }
-    ctx.fillStyle = "rgba(27,21,17,.16)";
-    for (var k = 0; k < 18; k++) { var hx = 60 + k * 48, hy = H - 36 - Math.sin(k * .7) * 12; ctx.beginPath(); ctx.ellipse(hx, hy + (k % 2) * 8, 4, 7, .6, 0, 7); ctx.fill(); }
   }
 
-  /** Fondo completo del nivel, pintado una sola vez (se guarda en caché). */
-  function fondo(nivel, W, H) {
-    var clave = nivel.id + "|" + JSON.stringify([nivel.color, nivel.decoracion, nivel.piezas.map(function (p) { return [p.x, p.y]; }),
+  // ---------- caminos (v0.4.0): veredas que unen el inicio con piezas, estelas y códice ----------
+  // La red de caminos y los puentes se calculan en js/mapa.js (a partir de las posiciones del contenido, sin modificarlo).
+  var TONO_CAMINO = { n1: "#e4cf98", n2: "#d6b979", n3: "#f0dcb4" };
+
+  function segmentosCaminos(nivel) {
+    var s = [];
+    M.de(nivel).caminos.tramos.forEach(function (t) { for (var i = 1; i < t.puntos.length; i++) s.push([t.puntos[i - 1], t.puntos[i]]); });
+    return s;
+  }
+
+  /** Banda de tierra con contorno negro (se pinta antes del río). El camino empieza en un claro redondo en el inicio. */
+  function bandasCaminos(ctx, nivel) {
+    var red = M.de(nivel).caminos;
+    [[26, P.negro], [20, TONO_CAMINO[nivel.id] || P.crema2]].forEach(function (s) {
+      ctx.strokeStyle = s[1]; ctx.lineWidth = s[0]; ctx.lineJoin = "round"; ctx.lineCap = "round";
+      red.tramos.forEach(function (t) { ctx.beginPath(); t.puntos.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke(); });
+      ctx.fillStyle = s[1]; ctx.beginPath(); ctx.arc(M.INICIO.x, M.INICIO.y + 8, s[0] / 2 + 12, 0, 7); ctx.fill();
+    });
+  }
+
+  /** Puente de tablones con barandales donde un camino cruza el río (solo por ahí se puede cruzar, js/mapa.js). */
+  function puente(ctx, pu) {
+    var dx = pu.b[0] - pu.a[0], dy = pu.b[1] - pu.a[1], l = Math.hypot(dx, dy), w = M.MEDIO_PUENTE * 2 + 2;
+    ctx.save(); ctx.translate(pu.a[0], pu.a[1]); ctx.rotate(Math.atan2(dy, dx));
+    ctx.beginPath(); ctx.rect(0, -w / 2, l, w); relleno(ctx, "#c4945e", 2.5);
+    ctx.strokeStyle = "rgba(27,21,17,.55)"; ctx.lineWidth = 1.5;
+    for (var s = 7; s < l - 3; s += 7) { ctx.beginPath(); ctx.moveTo(s, -w / 2 + 2); ctx.lineTo(s, w / 2 - 2); ctx.stroke(); }
+    [-w / 2, w / 2].forEach(function (yy) {
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(l, yy); trazo(ctx, 5); ctx.stroke();
+      ctx.strokeStyle = P.rojoOsc; ctx.lineWidth = 2.5; ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  /** Puentes donde el camino cruza el río y huellas a lo largo de cada tramo (se pintan después del río). */
+  function detallesCaminos(ctx, nivel) {
+    var mapa = M.de(nivel);
+    mapa.puentes.forEach(function (pu) { puente(ctx, pu); });
+    mapa.caminos.tramos.forEach(function (t) {
+      for (var i = 1; i < t.puntos.length; i++) {
+        var p = t.puntos[i - 1], q = t.puntos[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (!l) continue;
+        var ux = (q[0] - p[0]) / l, uy = (q[1] - p[1]) / l, ang = Math.atan2(uy, ux);
+        ctx.fillStyle = "rgba(27,21,17,.3)";
+        for (var dpaso = 14, lado = 1; dpaso < l - 8; dpaso += 15, lado = -lado) {
+          var hx = p[0] + ux * dpaso - uy * lado * 4.5, hy = p[1] + uy * dpaso + ux * lado * 4.5;
+          if (distanciaRio(nivel, hx, hy) < 4) continue;   // sin huellas sobre el agua
+          ctx.beginPath(); ctx.ellipse(hx, hy, 4.2, 2.6, ang, 0, 7); ctx.fill();
+        }
+      }
+    });
+  }
+
+  /** Fondo completo del nivel, pintado una sola vez por tamaño (se guarda en caché).
+   *  factor: píxeles reales por unidad del escenario (960 × 560), para que el fondo se vea nítido al ampliar. */
+  function fondo(nivel, W, H, factor) {
+    factor = factor || 1;
+    var base = nivel.id + "|" + JSON.stringify([nivel.color, nivel.decoracion, nivel.piezas.map(function (p) { return [p.x, p.y]; }),
       nivel.estelas.map(function (e) { return [e.x, e.y]; }), nivel.altar]);
+    var clave = base + "|" + factor.toFixed(3);
     if (cache[clave]) return cache[clave];
-    var c = document.createElement("canvas"); c.width = W; c.height = H; var ctx = c.getContext("2d");
+    if (factor !== 1) Object.keys(cache).forEach(function (k) {   // al cambiar el tamaño de la ventana, se descarta el fondo anterior
+      if (k.indexOf(base + "|") === 0 && k !== base + "|1.000") delete cache[k];
+    });
+    var c = document.createElement("canvas"); c.width = Math.round(W * factor); c.height = Math.round(H * factor); var ctx = c.getContext("2d");
+    ctx.scale(c.width / W, c.height / H);
     ctx.fillStyle = SUELO[nivel.id] || nivel.color; ctx.fillRect(0, 0, W, H);
     horizonte(ctx, nivel, W);
     textura(ctx, nivel, W, H);
+    bandasCaminos(ctx, nivel);
     nivel.decoracion.forEach(function (d) { if (d.t === "rio") rio(ctx, d); });
+    detallesCaminos(ctx, nivel);
     ambiente(ctx, nivel);
     nivel.decoracion.forEach(function (d) {
       if (d.t === "arbol") arbol(ctx, d.x, d.y);
@@ -384,24 +448,67 @@
     ctx.restore();
   }
 
-  /** Aprendiz de perfil; al caminar mueve piernas y brazos, rebota y mira hacia donde va. */
+  function extremidad(ctx, x0, y0, ang, largo, color, grosor, pie, pieCentrado) {
+    ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang);
+    ctx.strokeStyle = P.negro; ctx.lineWidth = grosor + 3; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, largo); ctx.stroke();
+    ctx.strokeStyle = color; ctx.lineWidth = grosor; ctx.stroke();
+    if (pie) { ctx.fillStyle = P.negro; ctx.fillRect(pieCentrado ? -3.5 : -2, largo - 1, 7, 3); }
+    ctx.restore();
+  }
+
+  /**
+   * Aprendiz en cuatro direcciones (v0.4.0): «abajo» de frente, «arriba» de espaldas, «izquierda» y «derecha» de perfil.
+   * Al caminar mueve piernas y brazos y rebota. Si dir es un número (1 o −1), se dibuja de perfil, como en la lámina final.
+   */
   function aprendiz(ctx, x, y, dir, fase, caminando, escala) {
     var e = escala || 1.35;
+    if (dir === "abajo" || dir === "arriba") return aprendizFrontal(ctx, x, y, dir === "arriba", fase, caminando, e);
+    return aprendizPerfil(ctx, x, y, dir === "izquierda" || dir === -1 ? -1 : 1, fase, caminando, e);
+  }
+
+  function aprendizFrontal(ctx, x, y, espalda, fase, caminando, e) {
+    var s = caminando ? Math.sin(fase) : 0, rebote = caminando ? -Math.abs(s) * 2.5 : 0;
+    ctx.fillStyle = "rgba(27,21,17,.22)"; ctx.beginPath(); ctx.ellipse(x, y + 16 * e, 13 * e, 4 * e, 0, 0, 7); ctx.fill();
+    ctx.save(); ctx.translate(x, y + rebote * e); ctx.scale(e, e);
+    // piernas: la que da el paso se acorta (el pie se levanta)
+    extremidad(ctx, -4, 4, 0, 11 - Math.max(0, s) * 3.5, espalda ? P.pielOsc : P.piel, 3.5, true, true);
+    extremidad(ctx, 4, 4, 0, 11 - Math.max(0, -s) * 3.5, espalda ? P.pielOsc : P.piel, 3.5, true, true);
+    // túnica con banda
+    ctx.beginPath(); ctx.moveTo(-8, -6); ctx.lineTo(8, -6); ctx.lineTo(10, 8); ctx.lineTo(-10, 8); ctx.closePath(); relleno(ctx, espalda ? P.rojoOsc : P.rojo, 2.5);
+    ctx.fillStyle = P.amarillo; ctx.fillRect(-9, 4, 18, 3); trazo(ctx, 1.5); ctx.strokeRect(-9, 4, 18, 3);
+    // brazos a los lados; se balancean al revés que las piernas
+    extremidad(ctx, -8, -4, .22 + s * .18, 10 - Math.max(0, -s) * 2, P.piel, 3, false);
+    extremidad(ctx, 8, -4, -.22 + s * .18, 10 - Math.max(0, s) * 2, P.piel, 3, false);
+    // cabeza
+    ctx.beginPath(); ctx.ellipse(0, -18, 9, 10, 0, 0, 7); relleno(ctx, espalda ? P.negro : P.piel, 2.5);
+    if (espalda) {
+      ctx.fillStyle = P.amarillo; ctx.fillRect(-9, -23, 18, 3.5); trazo(ctx, 1.2); ctx.strokeRect(-9, -23, 18, 3.5);
+      [[-1, -3], [1, 3]].forEach(function (c) {   // nudo de la banda por detrás
+        ctx.beginPath(); ctx.moveTo(c[0], -20); ctx.lineTo(c[1], -13); ctx.lineTo(c[1] + c[0] * 2, -13.5); ctx.closePath(); relleno(ctx, P.amarillo, 1.2);
+      });
+    } else {
+      ctx.beginPath(); ctx.moveTo(-9.2, -17); ctx.bezierCurveTo(-10, -30, 10, -30, 9.2, -17); ctx.lineTo(6, -21); ctx.lineTo(2, -19);
+      ctx.lineTo(-2, -21); ctx.lineTo(-6, -19); ctx.closePath(); relleno(ctx, P.negro, 1);   // cabello con flequillo
+      ctx.fillStyle = P.amarillo; ctx.fillRect(-9, -24, 18, 3.5); trazo(ctx, 1.2); ctx.strokeRect(-9, -24, 18, 3.5);
+      [-3.6, 3.6].forEach(function (ox) {
+        ctx.beginPath(); ctx.ellipse(ox, -15, 2.4, 1.8, 0, 0, 7); relleno(ctx, "#fff", 1.2);
+        ctx.fillStyle = P.negro; ctx.beginPath(); ctx.arc(ox, -14.8, 1, 0, 7); ctx.fill();
+      });
+      ctx.strokeStyle = P.rojoOsc; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-2, -11); ctx.lineTo(2, -11); ctx.stroke();
+    }
+    [-9.5, 9.5].forEach(function (ox) { ctx.beginPath(); ctx.arc(ox, -13, 2.6, 0, 7); relleno(ctx, P.turquesa, 1.4); });   // orejeras
+    ctx.restore();
+  }
+
+  function aprendizPerfil(ctx, x, y, dir, fase, caminando, e) {
     var paso = caminando ? Math.sin(fase) : 0, rebote = caminando ? -Math.abs(Math.sin(fase)) * 2.5 : 0;
     ctx.fillStyle = "rgba(27,21,17,.22)"; ctx.beginPath(); ctx.ellipse(x, y + 16 * e, 13 * e, 4 * e, 0, 0, 7); ctx.fill();
     ctx.save(); ctx.translate(x, y + rebote * e); ctx.scale(dir * e, e);
-    function extremidad(x0, y0, ang, largo, color, grosor, pie) {
-      ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang);
-      ctx.strokeStyle = P.negro; ctx.lineWidth = grosor + 3; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, largo); ctx.stroke();
-      ctx.strokeStyle = color; ctx.lineWidth = grosor; ctx.stroke();
-      if (pie) { ctx.fillStyle = P.negro; ctx.fillRect(-2, largo - 1, 7, 3); }
-      ctx.restore();
-    }
-    extremidad(0, 4, -paso * .55, 11, P.pielOsc, 3.5, true);   // pierna de atrás
-    extremidad(0, -2, paso * .5, 10, P.pielOsc, 3, false);      // brazo de atrás
+    extremidad(ctx, 0, 4, -paso * .55, 11, P.pielOsc, 3.5, true);   // pierna de atrás
+    extremidad(ctx, 0, -2, paso * .5, 10, P.pielOsc, 3, false);      // brazo de atrás
     ctx.beginPath(); ctx.moveTo(-8, -6); ctx.lineTo(8, -6); ctx.lineTo(10, 8); ctx.lineTo(-10, 8); ctx.closePath(); relleno(ctx, P.rojo, 2.5);
     ctx.fillStyle = P.amarillo; ctx.fillRect(-9, 4, 18, 3); trazo(ctx, 1.5); ctx.strokeRect(-9, 4, 18, 3);
-    extremidad(0, 4, paso * .55, 11, P.piel, 3.5, true);        // pierna de adelante
+    extremidad(ctx, 0, 4, paso * .55, 11, P.piel, 3.5, true);        // pierna de adelante
     ctx.beginPath(); ctx.moveTo(-9, -12); ctx.bezierCurveTo(-11, -28, 9, -30, 10, -18); ctx.lineTo(12, -15); ctx.lineTo(9, -13);
     ctx.bezierCurveTo(8, -8, -2, -6, -9, -12); ctx.closePath(); relleno(ctx, P.piel, 2.5);
     ctx.beginPath(); ctx.moveTo(-10, -14); ctx.bezierCurveTo(-12, -29, 6, -31, 9, -22); ctx.lineTo(-2, -22); ctx.lineTo(-6, -12); ctx.closePath(); relleno(ctx, P.negro, 1);
@@ -409,17 +516,23 @@
     ctx.beginPath(); ctx.arc(-4, -15, 3, 0, 7); relleno(ctx, P.turquesa, 1.5);
     ctx.beginPath(); ctx.ellipse(5, -18, 2.6, 1.8, 0, 0, 7); relleno(ctx, "#fff", 1.2);
     ctx.fillStyle = P.negro; ctx.beginPath(); ctx.arc(5.8, -18, 1, 0, 7); ctx.fill();
-    extremidad(0, -2, -paso * .5, 10, P.piel, 3, false);        // brazo de adelante
+    extremidad(ctx, 0, -2, -paso * .5, 10, P.piel, 3, false);        // brazo de adelante
     ctx.restore();
   }
 
-  /** Aviso «E · recoger / leer / abrir el códice» sobre el objeto cercano. */
-  function etiqueta(ctx, o, txt) {
-    ctx.font = "bold 13px Segoe UI, sans-serif";
-    var w = ctx.measureText(txt).width + 40, x = Math.max(22, Math.min(938 - w, o.x - w / 2)), y = o.y - 76;
-    ctx.beginPath(); rr(ctx, x, y, w, 26, 4); relleno(ctx, P.crema, 2.5);
-    ctx.beginPath(); rr(ctx, x + 5, y + 4, 20, 18, 3); relleno(ctx, P.amarillo, 2);
-    ctx.fillStyle = P.negro; ctx.fillText("E", x + 11, y + 18); ctx.fillText(txt, x + 31, y + 18);
+  /** Globo pequeño «E · recoger / leer / abrir» sobre el objeto cercano, con colita y un leve vaivén (v0.4.0). */
+  var ALTO_GLOBO = { pieza: 60, estela: 86, altar: 56 };
+  function globo(ctx, o, verbo, t) {
+    ctx.font = "bold 12px Segoe UI, sans-serif";
+    var w = ctx.measureText(verbo).width + 34, h = 23, vaiven = Math.sin((t || 0) * 3) * 2;
+    var x = Math.max(22, Math.min(938 - w, o.x - w / 2)), y = o.y - (ALTO_GLOBO[o.tipo] || 64) + vaiven;
+    var cx = Math.max(x + 10, Math.min(x + w - 10, o.x));
+    ctx.beginPath(); ctx.moveTo(cx - 6, y + h - 2); ctx.lineTo(cx, y + h + 9); ctx.lineTo(cx + 6, y + h - 2); ctx.closePath(); relleno(ctx, P.crema, 2.5);
+    ctx.beginPath(); rr(ctx, x, y, w, h, 7); relleno(ctx, P.crema, 2.5);
+    ctx.beginPath(); ctx.moveTo(cx - 4.5, y + h - 3); ctx.lineTo(cx, y + h + 5); ctx.lineTo(cx + 4.5, y + h - 3); ctx.closePath(); ctx.fillStyle = P.crema; ctx.fill();
+    ctx.beginPath(); rr(ctx, x + 4, y + 3.5, 18, 16, 3); relleno(ctx, P.amarillo, 2);
+    ctx.fillStyle = P.negro; ctx.textAlign = "center"; ctx.fillText("E", x + 13, y + 16); ctx.textAlign = "left";
+    ctx.fillText(verbo, x + 27, y + 16);
   }
 
   /** Miniatura del escenario para las tarjetas de la pantalla de inicio. */
@@ -500,7 +613,8 @@
   }
 
   global.Dibujo = {
-    fondo: fondo, estela: estela, altar: altar, pieza: pieza, aprendiz: aprendiz, etiqueta: etiqueta,
-    miniatura: miniatura, icono: icono, lamina: lamina, PALETA: P
+    fondo: fondo, estela: estela, altar: altar, pieza: pieza, aprendiz: aprendiz, globo: globo,
+    miniatura: miniatura, icono: icono, lamina: lamina, PALETA: P,
+    caminos: function (nivel) { return M.de(nivel).caminos; }   // la red que se dibuja (calculada en js/mapa.js)
   };
 })(this);

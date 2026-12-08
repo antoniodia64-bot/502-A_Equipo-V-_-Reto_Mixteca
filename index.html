@@ -42,9 +42,19 @@
       <button id="btn-pistas" class="sec">Pistas</button>
       <button id="btn-menu" class="sec">Menú</button>
     </div>
-    <canvas id="lienzo" width="960" height="560" tabindex="0" aria-label="Escenario del nivel"></canvas>
-    <div id="mensaje" class="mensaje" role="status"></div>
-    <p class="ayuda">Flechas o W A S D para moverte · E o clic para examinar · H para pistas</p>
+    <div class="mision-barra"><span class="mision-icono" aria-hidden="true"></span><span class="mision-etq">Misión</span><span id="mision-actual" role="status"></span></div>
+    <div id="escenario" class="escenario">
+      <div id="marco" class="marco">
+        <canvas id="lienzo" width="960" height="560" tabindex="0" aria-label="Escenario del nivel"></canvas>
+        <!-- Cuadro de diálogo inferior (v0.4.0): «dialogo» bloquea al aprendiz hasta cerrarlo; «nota» no bloquea -->
+        <div id="cuadro" class="cuadro" hidden>
+          <div id="cuadro-nombre" class="cuadro-nombre"></div>
+          <div id="mensaje" class="mensaje" role="status"></div>
+          <span class="cuadro-sigue" aria-hidden="true">▼ E</span>
+        </div>
+      </div>
+    </div>
+    <p class="ayuda">Flechas o W A S D para moverte · E o clic para examinar · E, espacio o clic para cerrar el cuadro · H para pistas</p>
   </section>
 
   <!-- Pantalla final: cierre narrativo, sin puntos (RN-009) -->
@@ -118,6 +128,7 @@
 <script src="js/contenido.js"></script>
 <script src="js/reglas.js"></script>
 <script src="js/guardado.js"></script>
+<script src="js/mapa.js"></script>
 <script src="js/dibujo.js"></script>
 <script src="js/juego.js"></script>
 </body>
