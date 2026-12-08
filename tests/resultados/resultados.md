@@ -1,6 +1,6 @@
 | CA/CP | Resultado | Prueba | Detalle |
 | --- | --- | --- | --- |
-| versión | APROBADA | El juego muestra su versión | v0.2.0 · contenido 1.1 |
+| versión | APROBADA | El juego muestra su versión | v0.3.0 · contenido 1.1 |
 | 007 | APROBADA | Nivel 2 bloqueado sin completar el 1 |  |
 | 014 | APROBADA | Moverse con teclado, identificar y recoger una pieza |  |
 | RN-006 | APROBADA | Volver a ver la pista no descuenta otra vez |  |

@@ -13,7 +13,7 @@ Tres niveles consecutivos: n1 Apoala, n2 Tilantongo, n3 Yanhuitlán. En cada uno
 y resuelve un acertijo para obtener un fragmento de una misma lámina. La pantalla final reúne los 3 fragmentos y
 reconstruye la lámina (recreación ficticia, se avisa en pantalla).
 
-Versión actual: **juego 0.2.0 · contenido 1.1**. Publicado en GitHub Pages:
+Versión actual: **juego 0.3.0 · contenido 1.1** (local; la publicada sigue siendo 0.2.0 hasta que el equipo haga push). Publicado en GitHub Pages:
 https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 
 ## Decisión técnica (CAM-017, aprobada por el cliente en FUE-017)
@@ -26,18 +26,20 @@ https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 
 | Archivo | Responsabilidad |
 |---|---|
-| `index.html`, `css/estilo.css` | Pantallas e interfaz (tema terracota) |
+| `index.html`, `css/estilo.css` | Pantallas e interfaz (estilo códice: colores planos, contornos negros, grecas; fondo café oscuro). El editor reutiliza el CSS y pone su propio fondo crema |
+| `js/dibujo.js` | Dibujo estilo códice solo con canvas (objeto `Dibujo`): fondo por nivel (cielo, cerros-glifo, ambiente; se pinta una vez y se guarda en caché), estelas, altar, piezas, aprendiz animado, etiquetas, miniaturas, iconos y lámina final. El tono de n3 (ocre) se define aquí, no en `contenido.js` |
 | `js/contenido.js` | Archivo de contenido con versión `mayor.menor`: niveles, piezas, acertijos (con `dificultad` baja/media/alta, solo informativa), 3 pistas por acertijo, `recursos` por nivel, fragmentos, tipo de contenido (hecho / adaptación / ficción) |
 | `js/reglas.js` | Reglas puras, sin navegador (objeto `Reglas`): puntaje, pistas, logros, total, evaluar respuesta, compatibilidad de versión |
 | `js/validacion.js` | Validación pura del contenido (objeto `Validacion`): RN-004, ERR-005, ERR-006 y versión siguiente (SRS 3.9). La usan el editor y las pruebas |
 | `js/guardado.js` | `localStorage` (`retoMixteca.progreso`) y registro de eventos (`retoMixteca.registro`, máx. 500) |
 | `js/juego.js` | Exploración, acertijos, pistas, fin de nivel, final, registro de prueba descargable. `VERSION_JUEGO` está aquí |
-| `editor/` | Editor de contenido (RF-009): `index.html` y `editor.js`. Herramienta **interna**, sin enlace desde el juego; `_config.yml` la excluye de GitHub Pages. API de prueba: `window.EditorMixteca` |
+| `editor/` | Editor de contenido (RF-009): `index.html` y `editor.js`. Herramienta **interna**, sin enlace desde el juego; `_config.yml` la excluye de GitHub Pages. API de prueba: `window.EditorMixteca`. Guarda la última versión válida en `localStorage` (`retoMixteca.editor`, E5) |
+| `herramientas/preparar_demo.ps1` | E4: valida un `contenido.js` exportado (Node + `validacion.js`) y crea una copia del juego con él (por defecto `Escritorio\demo_reto_mixteca`); `-Abrir` la abre en incógnito. No toca el repositorio |
 | `_config.yml` | GitHub Pages (Jekyll): `exclude: [editor]` |
 | `tests/reglas.test.js` | Pruebas unitarias de reglas (Node) |
 | `tests/validacion.test.js` | Pruebas unitarias de la validación del contenido (Node) |
 | `tests/e2e.py` | Pruebas de extremo a extremo del juego con Playwright (levanta su propio servidor y abre Chromium) |
-| `tests/editor_e2e.py` | Pruebas de aceptación del editor con Playwright: CA/CP-009, 010, 011 y 020 |
+| `tests/editor_e2e.py` | Pruebas de aceptación del editor con Playwright: CA/CP-009, 010, 011, 020 y E5 (recuperar la versión guardada) |
 | `tests/resultados/` | Capturas y resultados de la última ejecución de `e2e.py` |
 | `tests/resultados_editor/` | Capturas, contenido exportado y resultados de la última ejecución de `editor_e2e.py` |
 | `tests/rendimiento.py` | Medición de REN-001 y REN-002 (CA/CP-022 y 023) con Google Chrome sobre el juego publicado en GitHub Pages |
@@ -64,7 +66,7 @@ API de prueba expuesta: `window.RetoMixteca = { version, estado(), prueba: { pos
 node tests/reglas.test.js       # 12 pruebas de reglas
 node tests/validacion.test.js   # 24 pruebas de validación del contenido
 python tests/e2e.py             # 14 pruebas del juego en navegador
-python tests/editor_e2e.py      # 4 pruebas de aceptación del editor en navegador
+python tests/editor_e2e.py      # 5 pruebas de aceptación del editor en navegador
 ```
 
 - Antes de dar por terminado cualquier cambio, ejecuta **las cuatro** y muestra el resultado. Todas deben pasar.
@@ -103,13 +105,20 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
     inmediata («¡Correcto!») tarda 28–31 ms; sin esa pausa, el máximo de cada ejecución fue de 31 a 35 ms.
   - Valen solo para ese entorno; no generalizar.
 
+## Hecho en v0.3.0 (FUE-018, sin commit todavía)
+
+- Rediseño visual estilo códice (`js/dibujo.js`, `css/estilo.css`). No cambian reglas, flujo, ids del DOM, textos que
+  revisan las pruebas ni `window.RetoMixteca`. La pantalla final dice «RECREACIÓN FICTICIA» en la lámina y en un aviso.
+- E4: el encabezado muestra la versión del contenido; `herramientas/preparar_demo.ps1` crea la copia de demostración.
+- E5: tras un rechazo o al reabrir, el editor recupera la última versión válida guardada con su número. Si cambió el
+  contenido publicado (`base` distinta), no la carga y muestra un aviso.
+
 ## Siguiente pendiente
 
-1. **Mejorar el diseño visual** del juego (subir `VERSION_JUEGO`).
-2. **Volver a ejecutar `tests/rendimiento.py` sobre la versión definitiva publicada**, para que la demo y las mediciones
-   de REN-001 y REN-002 sean de la misma versión. Ejecutar también las cuatro suites.
+1. Cuando el equipo haga commit y push de 0.3.0 y GitHub Pages la muestre, **volver a ejecutar `tests/rendimiento.py`**
+   para que la demo y las mediciones de REN-001 y REN-002 sean de la misma versión, y actualizar README y esta guía.
 
-Al cambiar el juego, sube `VERSION_JUEGO` (por ejemplo 0.3.0) y anótalo en el README.
+Al cambiar el juego, sube `VERSION_JUEGO` y anótalo en el README.
 
 ## Forma de trabajar
 

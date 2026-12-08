@@ -24,6 +24,8 @@ También: niveles 2 y 3 jugables, un fragmento por nivel y pantalla final con la
 
 ## Rendimiento (REN-001 y REN-002)
 
+> Estas cifras son de la **versión 0.2.0**. La medición se repetirá cuando la versión 0.3.0 esté publicada en GitHub Pages, para que la demo y las mediciones correspondan a la misma versión.
+
 Medido sobre la versión 0.2.0 publicada en GitHub Pages, con Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11), Wi-Fi de casa y conectada a corriente. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
 
 | Requisito | Meta | Medido (5 ejecuciones) | Cumple |
@@ -54,8 +56,34 @@ Cada ejecución usa un perfil de Chrome nuevo y sin caché. Los tiempos se toman
 
 `_config.yml` excluye la carpeta `editor/` de GitHub Pages, así que el editor no se publica con el juego.
 
+**La última versión guardada no se pierde.** Cada versión válida que se guarda queda en el navegador. Si después un cambio se rechaza, o si cierras y vuelves a abrir el editor, este recupera la última versión válida guardada y muestra su número (por ejemplo «Guardado: 1.2»). Si el contenido publicado (`js/contenido.js`) cambió desde que se guardó esa versión, el editor no la carga sola: muestra un aviso y abre el contenido publicado. El botón «Descartar la versión guardada» la borra del navegador.
+
+### Probar el contenido exportado sin tocar el repositorio (copia de demostración)
+
+El encabezado del juego muestra la versión del contenido (por ejemplo «v0.3.0 · contenido 1.2»), así que en la demo se ve qué contenido está cargado. Para preparar una copia con el contenido exportado:
+
+1. En el editor, guarda los cambios y pulsa **«Exportar contenido»**. Se descarga `contenido.js` (normalmente en `Descargas`).
+2. En PowerShell, desde la carpeta del repositorio, ejecuta:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File herramientas\preparar_demo.ps1 -Contenido "$env:USERPROFILE\Downloads\contenido.js" -Abrir
+   ```
+
+3. El script comprueba el contenido con las mismas reglas del editor (si Node.js está instalado). Si no es válido, muestra los errores y no crea nada. Si es válido, copia el juego (`index.html`, `css/` y `js/`, sin el editor ni las pruebas) a `Escritorio\demo_reto_mixteca`, reemplaza en esa copia `js/contenido.js` por el exportado y deja un `LEEME_DEMO.txt` con la fecha y la versión.
+4. Con `-Abrir`, la copia se abre en una ventana de incógnito de Chrome. Así empieza sin avance guardado, porque Chrome comparte el guardado entre todos los archivos abiertos con doble clic. Comprueba en el encabezado que aparece la versión de contenido nueva.
+
+Para cambiar la carpeta, usa `-Destino "C:\ruta\carpeta"`. Si la carpeta ya existe, el script se detiene. Para crearla de nuevo, agrega `-Reemplazar`; solo borra carpetas creadas por el propio script (las que tienen `LEEME_DEMO.txt`). El repositorio no se modifica: para publicar el contenido hay que reemplazar `js/contenido.js` y hacer commit, como en el paso 4.
+
 ## Versiones
 
+- **Juego 0.3.0 · contenido 1.1** (FUE-018).
+  - **Nuevo diseño visual inspirado en los códices mixtecos**, dibujado con canvas y CSS, sin imágenes externas (RES-003): colores planos, contornos negros gruesos y grecas.
+  - Cada escenario tiene cielo y una franja de horizonte con cerros que siguen el signo de cerro de los códices, además de ambiente propio de cada lugar: río y vegetación en Apoala, cerros y piedras en Tilantongo, arquitectura y tierra en Yanhuitlán (tono ocre).
+  - El aprendiz camina con animación. Las piezas del acertijo tienen icono y el registro tiene iconos.
+  - La lámina final se arma en tres paneles, con una línea roja de lectura que no tapa los signos. Se indica en grande que es una **recreación ficticia**.
+  - El fondo de cada nivel se pinta una sola vez.
+  - No cambian reglas, flujo, contenido ni identificadores. El dibujo está en `js/dibujo.js`.
+  - Editor: recupera la última versión válida guardada (E5) y hay un script para crear una copia de demostración con el contenido exportado (E4, `herramientas/preparar_demo.ps1`).
 - **Juego 0.2.0 · contenido 1.1.** Se agregan el editor de contenido (RF-009) y la validación del contenido (`js/validacion.js`). El contenido sube a 1.1 (versión menor: las partidas guardadas siguen siendo compatibles) porque cada acertijo tiene ahora `dificultad` (n1 baja, n2 media, n3 alta) y cada nivel una lista `recursos`, vacía por ahora. No cambian piezas, acertijos ni reglas.
 - **Cambio en una prueba existente:** `tests/e2e.py` ya no busca el texto fijo «0.1.1». Ahora comprueba que la versión en pantalla tenga la forma «v0.x.y · contenido x.y» y que sus números sean los de `RetoMixteca.version`, para que la prueba no tenga que cambiar en cada versión.
 - **Juego 0.1.1 · contenido 1.0.** Versión de la prueba CA/CP-021 aceptada por el cliente (`docs/`).
@@ -69,13 +97,15 @@ Cada ejecución usa un perfil de Chrome nuevo y sin caché. Los tiempos se toman
 | `js/reglas.js` | Reglas del juego, sin dependencias del navegador |
 | `js/guardado.js` | Guardado en el navegador y registro de eventos |
 | `js/juego.js` | Exploración, acertijos, pistas, fin de nivel y final |
+| `js/dibujo.js` | Dibujo estilo códice (escenarios, personaje, piezas, iconos, lámina final), solo canvas |
 | `js/validacion.js` | Validación del contenido (RN-004, ERR-005, ERR-006), sin dependencias del navegador |
 | `editor/` | Editor de contenido: herramienta interna, no forma parte del juego publicado |
+| `herramientas/preparar_demo.ps1` | Crea una copia de demostración del juego con un contenido exportado, sin tocar el repositorio |
 | `tests/reglas.test.js` | Pruebas aisladas de las reglas: `node tests/reglas.test.js` |
 | `tests/validacion.test.js` | Pruebas aisladas de la validación: `node tests/validacion.test.js` |
 | `tests/e2e.py` | Pruebas en navegador (Playwright): `python tests/e2e.py` |
 | `tests/resultados/` | Resultados, capturas y registro de la última ejecución |
-| `tests/editor_e2e.py` | Pruebas del editor en navegador (CA/CP-009, 010, 011 y 020): `python tests/editor_e2e.py` |
+| `tests/editor_e2e.py` | Pruebas del editor en navegador (CA/CP-009, 010, 011, 020 y recuperación de la versión guardada): `python tests/editor_e2e.py` |
 | `tests/resultados_editor/` | Resultados, capturas y contenido exportado de la última ejecución de `editor_e2e.py` |
 | `tests/rendimiento.py` | Medición de REN-001 y REN-002 en Google Chrome sobre el juego publicado: `python tests/rendimiento.py --conexion "…"` |
 | `tests/resultados_rendimiento/` | Entorno de prueba, tablas meta / medido / cumple y datos en JSON de la última medición |

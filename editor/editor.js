@@ -23,6 +23,36 @@
   var exportado = true;          // el guardado ya está en disco (al inicio, es el publicado)
   var pestana = "general";
 
+  /* ---------- Última versión válida guardada en este navegador (E5) ----------
+   * Solo «Validar y guardar» con éxito la escribe; un rechazo (ERR-005, ERR-006) nunca la toca.
+   * Al abrir el editor se recupera si se hizo sobre el mismo contenido publicado. Si el publicado cambió,
+   * no se carga sola (para no reemplazar el contenido nuevo) y se avisa.
+   */
+  var CLAVE = "retoMixteca.editor";
+  function leerLocal() {
+    try { var t = window.localStorage.getItem(CLAVE); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+  }
+  function escribirLocal(dato) {
+    try { window.localStorage.setItem(CLAVE, JSON.stringify(dato)); return true; } catch (e) { return false; }
+  }
+  function borrarLocal() { try { window.localStorage.removeItem(CLAVE); } catch (e) { /* sin almacenamiento */ } }
+  function fecha(iso) { var d = new Date(iso); return isNaN(d) ? "fecha desconocida" : d.toLocaleString("es-MX"); }
+
+  var recuperacion = null;   // { tipo: "recuperada" | "otra_base", local }
+  (function recuperar() {
+    var local = leerLocal();
+    if (!local || !local.contenido) return;
+    if (iguales(local.contenido, publicado)) { borrarLocal(); return; }   // ya se publicó: no hay nada que recuperar
+    if (local.base === publicado.version && V.validar(local.contenido).valido) {
+      guardado = copiar(local.contenido);
+      borrador = copiar(guardado);
+      exportado = !!local.exportado;
+      recuperacion = { tipo: "recuperada", local: local };
+    } else {
+      recuperacion = { tipo: "otra_base", local: local };
+    }
+  })();
+
   /* ---------- Acceso por ruta: "niveles.0.piezas.1.texto" ---------- */
 
   function leer(obj, ruta) {
@@ -256,6 +286,21 @@
     if (ev.target.getAttribute && ev.target.getAttribute("data-reconstruir")) render();
   });
 
+  function mostrarRecuperacion() {
+    var caja = $("ed-recuperado"), hay = !!leerLocal();
+    $("ed-olvidar").hidden = !hay;
+    if (!recuperacion || !hay) { caja.hidden = true; return; }
+    var l = recuperacion.local;
+    caja.textContent = recuperacion.tipo === "recuperada"
+      ? "Se recuperó la última versión válida guardada: " + l.version + " (guardada el " + fecha(l.fecha) + "). " +
+        "Contenido publicado: " + publicado.version + "." + (l.exportado ? "" : " Aún no se ha exportado.")
+      : "Hay una versión válida guardada (" + l.version + ", del " + fecha(l.fecha) + ") que se hizo sobre el contenido " + l.base +
+        ", pero el contenido publicado ahora es " + publicado.version + ". No se cargó para no reemplazar el contenido publicado. " +
+        "Si ya no la necesitas, usa «Descartar la versión guardada».";
+    caja.setAttribute("data-tipo", recuperacion.tipo);
+    caja.hidden = false;
+  }
+
   function actualizarEstado() {
     var partes = ["Publicado: " + publicado.version, "Guardado: " + guardado.version];
     if (!iguales(borrador, guardado)) partes.push("hay cambios sin guardar");
@@ -332,9 +377,17 @@
         : "sube la versión menor: las partidas guardadas siguen siendo compatibles";
     exportado = exportado && iguales(borrador, guardado);
     guardado = copiar(borrador);
+    // E5: conservar la última versión válida en este navegador (si no difiere del publicado, no hace falta)
+    var conservada = true;
+    if (iguales(guardado, publicado)) borrarLocal();
+    else conservada = escribirLocal({ base: publicado.version, version: guardado.version, fecha: new Date().toISOString(), exportado: exportado, contenido: guardado });
+    recuperacion = null;
+    mostrarRecuperacion();
     mostrar("bien", [
       el("strong", { texto: "Contenido válido y guardado como versión " + guardado.version + "." }),
       el("span", { texto: " " + (anterior !== guardado.version ? "Antes: " + anterior + ". " : "") + "Versión: " + cambio + "." }),
+      el("p", { texto: conservada ? "Se conserva en este navegador: si cierras o recargas el editor, se recupera esta versión."
+        : "Atención: este navegador no permite conservarla; si cierras el editor se perderá. Expórtala antes de cerrar." }),
       el("p", { texto: "Para publicarlo: «Exportar contenido», reemplazar js/contenido.js en el repositorio por el archivo descargado y publicar." })
     ]);
     render();
@@ -365,6 +418,8 @@
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     exportado = true;
+    var local = leerLocal();
+    if (local && iguales(local.contenido, guardado)) { local.exportado = true; escribirLocal(local); }
     var avisos = [el("strong", { texto: "Se exportó contenido.js, versión " + guardado.version + "." })];
     if (!iguales(borrador, guardado)) avisos.push(el("span", { texto: " Los cambios sin guardar no se incluyeron: usa «Validar y guardar» primero." }));
     mostrar("bien", avisos);
@@ -378,9 +433,23 @@
     render();
   }
 
+  // Olvidar la versión guardada en este navegador y volver al contenido publicado.
+  function olvidarGuardada() {
+    var l = leerLocal();
+    if (!l) return;
+    if (!window.confirm("¿Descartar la versión guardada " + l.version + "? El editor volverá al contenido publicado (" + publicado.version + ").")) return;
+    borrarLocal();
+    recuperacion = null;
+    guardado = copiar(publicado); borrador = copiar(publicado); exportado = true; ultimoResultado = null;
+    mostrarRecuperacion();
+    mostrar("bien", [el("strong", { texto: "Se descartó la versión guardada. El editor muestra el contenido publicado (" + publicado.version + ")." })]);
+    render();
+  }
+
   $("ed-validar").addEventListener("click", validarYGuardar);
   $("ed-exportar").addEventListener("click", exportar);
   $("ed-descartar").addEventListener("click", descartar);
+  $("ed-olvidar").addEventListener("click", olvidarGuardada);
   window.addEventListener("beforeunload", function (ev) {
     if (!iguales(borrador, guardado) || !exportado) { ev.preventDefault(); ev.returnValue = ""; }
   });
@@ -390,8 +459,10 @@
     publicado: function () { return copiar(publicado); },
     guardado: function () { return copiar(guardado); },
     borrador: function () { return copiar(borrador); },
+    almacenado: leerLocal,
     textoExportado: textoExportado
   };
 
   render();
+  mostrarRecuperacion();
 })();

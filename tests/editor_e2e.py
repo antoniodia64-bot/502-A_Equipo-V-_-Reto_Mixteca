@@ -245,6 +245,61 @@ with sync_playwright() as p:
               (err or "sin ERR-005").split("Motivo: ")[-1])
     ctx.close()
 
+    # ===== E5 (FUE-018): tras un rechazo, al volver a abrir el editor se ve la última versión válida guardada =====
+    PISTA_E5 = "Pista guardada antes del rechazo (E5)."
+    ctx, pg, errores = abrir_editor(nav)                 # contexto nuevo: localStorage vacío
+    ctx.on("page", lambda pagina: pagina.on("dialog", lambda d: d.accept()))
+    pg.on("dialog", lambda d: d.accept())                # aviso de salida (beforeunload) al recargar
+    pestana(pg, "n1")
+    pg.fill("#c-niveles-0-acertijo-pistas-1", PISTA_E5)
+    msg = validar_y_guardar(pg)
+    guardo = "válido y guardado" in msg and guardado(pg)["version"] == "1.2" and (pg.evaluate("EditorMixteca.almacenado()") or {}).get("version") == "1.2"
+    # Cambio inválido con ERR-005 (casilla vacía) y ERR-006 (recurso sin fuente): se rechaza
+    pestana(pg, "n2")
+    pg.select_option("#c-niveles-1-acertijo-respuesta-0", "")
+    pestana(pg, "n3")
+    pg.click('[data-panel="n3"] button:text-is("Agregar recurso")')
+    pg.fill("#c-niveles-2-recursos-0-texto", "Fachada"); pg.fill("#c-niveles-2-recursos-0-imagen", "img/fachada.png")
+    pg.fill("#c-niveles-2-recursos-0-permiso", "Propia"); pg.select_option("#c-niveles-2-recursos-0-tipo", "hecho")
+    msg = validar_y_guardar(pg)
+    rechazo = ("No se guardó" in msg and bool(error_en(pg, "ERR-005", "n2.acertijo.respuesta[0]"))
+               and bool(error_en(pg, "ERR-006", "n3.recursos[0].fuente"))
+               and pg.evaluate("EditorMixteca.almacenado()")["version"] == "1.2"
+               and pg.evaluate("EditorMixteca.almacenado()")["contenido"]["niveles"][1]["acertijo"]["respuesta"][0] == "g8venado")
+    captura(pg, "e5_rechazo_tras_guardar", arriba=True)
+
+    def recuperada(p):
+        """El editor muestra la versión 1.2 guardada, con la pista nueva y sin el cambio rechazado."""
+        p.wait_for_selector("#ed-paneles [data-ruta]")
+        g = p.evaluate("EditorMixteca.guardado()")
+        p.click('[data-pestana="n1"]')
+        return (not p.is_hidden("#ed-recuperado") and "1.2" in p.inner_text("#ed-recuperado")
+                and p.get_attribute("#ed-recuperado", "data-tipo") == "recuperada"
+                and "Guardado: 1.2" in p.inner_text("#ed-estado") and g["version"] == "1.2"
+                and p.input_value("#c-niveles-0-acertijo-pistas-1") == PISTA_E5
+                and g["niveles"][1]["acertijo"]["respuesta"][0] == "g8venado" and g["niveles"][2]["recursos"] == [])
+
+    pg.reload()                                          # recargar
+    tras_recargar = recuperada(pg)
+    captura(pg, "e5_recuperada_tras_recargar", arriba=True)
+    pg.close()                                           # cerrar y volver a abrir el editor
+    pg = ctx.new_page()
+    pg.goto(URL_EDITOR)
+    tras_reabrir = recuperada(pg)
+    # Si el contenido publicado cambió, la versión guardada no se carga sola y se avisa
+    pg.evaluate("(() => { const l = JSON.parse(localStorage.getItem('retoMixteca.editor')); l.base = '0.9'; localStorage.setItem('retoMixteca.editor', JSON.stringify(l)); })()")
+    pg.close()
+    pg = ctx.new_page()
+    pg.goto(URL_EDITOR)
+    pg.wait_for_selector("#ed-paneles [data-ruta]")
+    otra_base = (pg.get_attribute("#ed-recuperado", "data-tipo") == "otra_base" and "No se cargó" in pg.inner_text("#ed-recuperado")
+                 and guardado(pg) == publicado(pg) and not pg.is_hidden("#ed-olvidar"))
+    captura(pg, "e5_publicado_cambio_no_se_carga", arriba=True)
+    registrar("E5", "Tras un rechazo, al recargar o reabrir el editor se ve la última versión válida guardada (1.2); si cambió el publicado, se avisa y no se carga",
+              guardo and rechazo and tras_recargar and tras_reabrir and otra_base and not errores,
+              f"guardó={guardo} rechazo={rechazo} recargar={tras_recargar} reabrir={tras_reabrir} publicado_cambió={otra_base}")
+    ctx.close()
+
     nav.close()
 
 servidor.shutdown()

@@ -17,6 +17,7 @@
 <main id="app">
   <!-- Pantalla de inicio (INT-001) -->
   <section id="inicio" class="pantalla activa">
+    <div class="greca" aria-hidden="true"></div>
     <h1>Reto Mixteca</h1>
     <p class="sub">La lámina perdida</p>
     <p class="mision" id="txt-mision"></p>
@@ -28,6 +29,7 @@
     <div id="recorrido" class="recorrido" aria-label="Recorrido"></div>
     <p class="aviso-guardado">Tu avance se guarda en este navegador al completar cada nivel y al pedir cada pista. Se conserva solo en este equipo y navegador, mientras haya espacio disponible, y se pierde si borras los datos del navegador. Al continuar, el nivel no terminado empieza desde su inicio.</p>
     <p class="aviso-ficcion" id="txt-aviso"></p>
+    <div class="greca" aria-hidden="true"></div>
   </section>
 
   <!-- Nivel: exploración (RF-001) -->
@@ -48,6 +50,7 @@
   <!-- Pantalla final: cierre narrativo, sin puntos (RN-009) -->
   <section id="final" class="pantalla">
     <h1>¡Reuniste los tres fragmentos!</h1>
+    <p class="ficcion"><b>RECREACIÓN FICTICIA</b><span>Esta lámina fue creada para el juego. No es un códice real ni un documento histórico.</span></p>
     <div class="lamina" id="lamina"></div>
     <p class="cierre">La lámina se reconstruye. Este es el cierre de la historia: no otorga puntos adicionales.</p>
     <table class="tabla" id="tabla-final"></table>
@@ -115,6 +118,7 @@
 <script src="js/contenido.js"></script>
 <script src="js/reglas.js"></script>
 <script src="js/guardado.js"></script>
+<script src="js/dibujo.js"></script>
 <script src="js/juego.js"></script>
 </body>
 </html>

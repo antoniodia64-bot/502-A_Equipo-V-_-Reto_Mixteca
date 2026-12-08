@@ -6,8 +6,8 @@
 (function () {
   "use strict";
 
-  var VERSION_JUEGO = "0.2.0";
-  var C = window.CONTENIDO, R = window.Reglas, G = window.Guardado;
+  var VERSION_JUEGO = "0.3.0";
+  var C = window.CONTENIDO, R = window.Reglas, G = window.Guardado, D = window.Dibujo;
   var VERSION = "juego " + VERSION_JUEGO + " · contenido " + C.version;
   var IDS = C.niveles.map(function (n) { return n.id; });
   var ANCHO = 960, ALTO = 560, RADIO = 14, VELOCIDAD = 190, ALCANCE = 60;
@@ -24,6 +24,7 @@
   var colocadas = [];           // piezas colocadas en las casillas del acertijo
   var elegida = null;           // pieza seleccionada en el acertijo
   var jugador = { x: 80, y: 120 };
+  var anim = { dir: 1, fase: 0, caminando: false };   // solo para dibujar al aprendiz (no afecta el juego)
   var teclas = {};
   var pantalla = "inicio";      // inicio | nivel | final
   var t0 = 0, pulso = 0;
@@ -100,7 +101,8 @@
       } else if (i === 0) { est = "Disponible"; cls = ""; }
       b.className = cls;
       b.dataset.nivel = n.id;
-      b.innerHTML = n.nombre + '<span class="estado">' + est + "</span>";
+      b.innerHTML = '<canvas width="420" height="184" aria-hidden="true"></canvas><span class="nombre">' + n.nombre + '</span><span class="estado">' + est + "</span>";
+      D.miniatura(b.querySelector("canvas"), n);
       b.addEventListener("click", function () { elegirNivel(n.id, c); });
       cont.appendChild(b);
     });
@@ -169,6 +171,7 @@
     colocadas = nivel.acertijo.casillas.map(function () { return null; });
     elegida = null;
     jugador = { x: 70, y: 110 };
+    anim = { dir: 1, fase: 0, caminando: false };
     mostrarPantalla("nivel");
     actualizarHud();
     mensaje("<b>" + nivel.nombre + ".</b> " + nivel.introduccion);
@@ -275,7 +278,11 @@
       var p = nivel.piezas.filter(function (x) { return x.id === id; })[0];
       var b = document.createElement("button");
       b.className = "pieza" + (elegida === id ? " elegida" : "") + (colocadas.indexOf(id) !== -1 ? " usada" : "");
-      b.textContent = p.nombre;
+      var ic = document.createElement("canvas");
+      ic.width = 68; ic.height = 68; ic.setAttribute("aria-hidden", "true");
+      D.icono(ic);
+      b.appendChild(ic);
+      b.appendChild(document.createTextNode(p.nombre));
       b.title = p.texto;
       b.dataset.pieza = id;
       b.addEventListener("click", function () { elegida = (elegida === id ? null : id); pintarAcertijo(); });
@@ -297,7 +304,8 @@
       return [r.left - tab.left + r.width / 2, r.top - tab.top + r.height / 2];
     });
     var d = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
-    svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#c0392b" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 0"/>';
+    svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#1b1511" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="#b23a1e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
   }
 
   function clicCasilla(i) {
@@ -390,12 +398,9 @@
   function mostrarFinal() {
     mostrarPantalla("final");
     var lam = $("lamina");
-    lam.innerHTML = "";
-    C.niveles.forEach(function (n) {
-      var d = document.createElement("div");
-      d.textContent = n.fragmento;
-      lam.appendChild(d);
-    });
+    lam.innerHTML = '<canvas width="900" height="300" role="img" aria-label="Lámina reconstruida con los tres fragmentos: ' +
+      C.niveles.map(function (n) { return n.fragmento; }).join(", ") + '. Recreación ficticia, no es un documento histórico."></canvas>';
+    D.lamina(lam.firstChild, C);
     var filas = "<tr><th>Nivel</th><th>Pistas</th><th>Puntos</th></tr>";
     C.niveles.forEach(function (n) {
       var pn = progreso.niveles[n.id];
@@ -440,75 +445,17 @@
   }
 
   // ---------- Dibujo ----------
+  // El fondo (suelo, horizonte, decoración y ambiente) se pinta una vez y se reutiliza (js/dibujo.js).
   function dibujar() {
-    ctx.fillStyle = nivel.color;
-    ctx.fillRect(0, 0, ANCHO, ALTO);
-    ctx.fillStyle = "rgba(0,0,0,.035)";
-    for (var gx = 0; gx < ANCHO; gx += 32) for (var gy = (gx / 32) % 2 * 16; gy < ALTO; gy += 32) ctx.fillRect(gx, gy, 2, 2);
-
-    nivel.decoracion.forEach(function (d) {
-      if (d.t === "rio") {
-        ctx.strokeStyle = "#8fb6d6"; ctx.lineWidth = d.ancho; ctx.lineCap = "round"; ctx.lineJoin = "round";
-        ctx.beginPath(); d.puntos.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }); ctx.stroke();
-      } else if (d.t === "arbol") {
-        ctx.fillStyle = "#7a5a33"; ctx.fillRect(d.x - 8, d.y, 16, 40);
-        ctx.fillStyle = "#6f9e5c"; ctx.beginPath(); ctx.arc(d.x, d.y - 4, 34, 0, 7); ctx.fill();
-      } else if (d.t === "roca") {
-        ctx.fillStyle = "#9b958c"; redondeado(d.x, d.y, d.w, d.h, 12); ctx.fill();
-      } else if (d.t === "cueva") {
-        ctx.fillStyle = "#6e665d"; redondeado(d.x, d.y, d.w, d.h, 30); ctx.fill();
-        ctx.fillStyle = "#2b2622"; ctx.beginPath(); ctx.ellipse(d.x + d.w / 2, d.y + d.h - 18, 22, 18, 0, Math.PI, 0); ctx.fill();
-      } else if (d.t === "templo") {
-        ctx.fillStyle = "#c9b79a"; ctx.fillRect(d.x, d.y, d.w, d.h);
-        ctx.fillStyle = "#a8957a"; ctx.fillRect(d.x + 20, d.y - 30, 40, 30);
-        ctx.fillStyle = "#5c4e3d";
-        for (var k = 0; k < 4; k++) { ctx.beginPath(); ctx.ellipse(d.x + 30 + k * 46, d.y + d.h, 12, 26, 0, Math.PI, 0); ctx.fill(); }
-        ctx.fillStyle = "#3a3127"; ctx.font = "12px Segoe UI, sans-serif"; ctx.fillText("Ex convento", d.x + 64, d.y + 24);
-      }
-    });
-
+    ctx.drawImage(D.fondo(nivel, ANCHO, ALTO), 0, 0);
     var cerca = cercano();
-    nivel.estelas.forEach(function (e) {
-      ctx.fillStyle = "#7d8fa3"; redondeado(e.x - 12, e.y - 26, 24, 46, 6); ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.font = "bold 16px Segoe UI, sans-serif"; ctx.fillText("?", e.x - 4, e.y + 2);
-    });
-
-    // altar con el códice
-    var al = nivel.altar;
-    ctx.fillStyle = "#8a5a3c"; redondeado(al.x - 46, al.y - 18, 92, 40, 8); ctx.fill();
-    ctx.fillStyle = "#e9d9b8"; ctx.fillRect(al.x - 36, al.y - 12, 72, 24);
-    ctx.strokeStyle = "#c0392b"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(al.x - 30, al.y - 6); ctx.lineTo(al.x - 30, al.y + 6); ctx.lineTo(al.x, al.y + 6); ctx.lineTo(al.x, al.y - 6); ctx.lineTo(al.x + 30, al.y - 6); ctx.stroke();
-    ctx.fillStyle = "#3a2a1e"; ctx.font = "12px Segoe UI, sans-serif"; ctx.fillText("Códice", al.x - 18, al.y + 36);
-
-    // piezas resaltadas
-    var brillo = 0.5 + 0.5 * Math.sin(pulso * 4);
-    nivel.piezas.forEach(function (p) {
-      if (recogidas.indexOf(p.id) !== -1) return;
-      ctx.fillStyle = "rgba(226,179,60," + (0.25 + 0.35 * brillo) + ")";
-      ctx.beginPath(); ctx.arc(p.x, p.y, 22 + 4 * brillo, 0, 7); ctx.fill();
-      ctx.fillStyle = "#e9d9b8"; ctx.strokeStyle = "#8a6d3b"; ctx.lineWidth = 2;
-      ctx.fillRect(p.x - 12, p.y - 9, 24, 18); ctx.strokeRect(p.x - 12, p.y - 9, 24, 18);
-    });
-
-    // jugador (aprendiz)
-    ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.beginPath(); ctx.ellipse(jugador.x, jugador.y + 13, 12, 4, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = "#7a2e1f"; redondeado(jugador.x - 10, jugador.y - 6, 20, 20, 6); ctx.fill();
-    ctx.fillStyle = "#c98f63"; ctx.beginPath(); ctx.arc(jugador.x, jugador.y - 12, 8, 0, 7); ctx.fill();
-
+    nivel.estelas.forEach(function (e) { D.estela(ctx, e, cerca && cerca.tipo === "estela" && cerca.dato === e); });
+    D.altar(ctx, nivel.altar, cerca && cerca.tipo === "altar");
+    nivel.piezas.forEach(function (p) { if (recogidas.indexOf(p.id) === -1) D.pieza(ctx, p, pulso); });
+    D.aprendiz(ctx, jugador.x, jugador.y, anim.dir, anim.fase, anim.caminando);
     if (cerca && !capaAbierta()) {
-      var txt = cerca.tipo === "pieza" ? "E: recoger" : cerca.tipo === "estela" ? "E: leer" : "E: abrir el códice";
-      ctx.font = "13px Segoe UI, sans-serif";
-      var w = ctx.measureText(txt).width + 12;
-      ctx.fillStyle = "rgba(29,29,31,.8)"; redondeado(cerca.x - w / 2, cerca.y - 52, w, 22, 5); ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.fillText(txt, cerca.x - w / 2 + 6, cerca.y - 36);
+      D.etiqueta(ctx, cerca, cerca.tipo === "pieza" ? "recoger" : cerca.tipo === "estela" ? "leer" : "abrir el códice");
     }
-  }
-
-  function redondeado(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
 
   // ---------- Bucle ----------
@@ -516,13 +463,19 @@
     var dt = Math.min(0.05, (t - t0) / 1000 || 0);
     t0 = t; pulso += dt;
     if (pantalla === "nivel" && nivel) {
+      anim.caminando = false;
       if (!capaAbierta()) {
         var dx = (teclas.derecha ? 1 : 0) - (teclas.izquierda ? 1 : 0);
         var dy = (teclas.abajo ? 1 : 0) - (teclas.arriba ? 1 : 0);
         if (dx || dy) {
+          var x0 = jugador.x, y0 = jugador.y;
           var len = Math.hypot(dx, dy), nx = jugador.x + dx / len * VELOCIDAD * dt, ny = jugador.y + dy / len * VELOCIDAD * dt;
           if (!choca(nx, jugador.y)) jugador.x = nx;
           if (!choca(jugador.x, ny)) jugador.y = ny;
+          // animación al caminar: solo si de verdad se movió (no contra un obstáculo)
+          var avance = Math.hypot(jugador.x - x0, jugador.y - y0);
+          if (dx) anim.dir = dx > 0 ? 1 : -1;
+          if (avance > 0) { anim.caminando = true; anim.fase += avance * 0.16; }
         }
       }
       dibujar();
