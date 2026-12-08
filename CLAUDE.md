@@ -13,7 +13,7 @@ Tres niveles consecutivos: n1 Apoala, n2 Tilantongo, n3 Yanhuitlán. En cada uno
 y resuelve un acertijo para obtener un fragmento de una misma lámina. La pantalla final reúne los 3 fragmentos y
 reconstruye la lámina (recreación ficticia, se avisa en pantalla).
 
-Versión actual: **juego 0.3.0 · contenido 1.1** (publicada). Publicado en GitHub Pages:
+Versión actual: **juego 0.3.1 · contenido 1.1** (versión entregada en la entrega final). Publicado en GitHub Pages:
 https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 
 ## Decisión técnica (CAM-017, aprobada por el cliente en FUE-017)
@@ -65,7 +65,7 @@ API de prueba expuesta: `window.RetoMixteca = { version, estado(), prueba: { pos
 ```
 node tests/reglas.test.js       # 12 pruebas de reglas
 node tests/validacion.test.js   # 24 pruebas de validación del contenido
-python tests/e2e.py             # 14 pruebas del juego en navegador
+python tests/e2e.py             # 15 pruebas del juego en navegador
 python tests/editor_e2e.py      # 5 pruebas de aceptación del editor en navegador
 ```
 
@@ -119,6 +119,12 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
     (incluye la pausa fija de 500 ms). «¡Correcto!» tarda 27–29 ms. Sin esa pausa, el máximo fue de 31 a 36 ms en las
     ejecuciones 1–4; en la 5, una colocación de pieza tardó 163 ms (caso aislado, dentro de la meta).
   - Las cifras de v0.2.0 de arriba quedan como historial; la medición vigente es la de v0.3.0.
+
+## Hecho en v0.3.1
+
+- Corrección del HUD: al completar un nivel, `progreso.enCurso` ya apunta al siguiente, pero el HUD conserva las
+  pistas del nivel completado (`pistasCompletado` en `juego.js`) hasta «Ir al siguiente nivel». Solo afecta a la pantalla:
+  no cambian reglas, puntajes ni lo guardado. Prueba «HUD» en `tests/e2e.py`.
 
 ## Siguiente pendiente
 

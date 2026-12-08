@@ -6,7 +6,7 @@
  * Tipo de contenido (CAM-008): "hecho" = hecho documentado, "adaptacion" = adaptación visual del equipo,
  * "ficcion" = ficción narrativa. Recursos (DAT-003): identificador, texto breve, imagen, fuente, permiso y tipo.
  *
- * Exportado con el editor de contenido (RF-009) el 2026-12-07. Versión 1.2.
+ * Exportado con el editor de contenido (RF-009) el 2026-12-08. Versión 1.2.
  */
 var CONTENIDO = {
   "version": "1.2",

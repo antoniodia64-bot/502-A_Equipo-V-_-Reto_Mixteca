@@ -159,6 +159,18 @@ with sync_playwright() as p:
               f"paso1={paso1} paso2={paso2} paso3={paso3}")
     registrar("008", "Nivel 1 completado y guardado con su fragmento", g3["niveles"]["n1"]["completado"] and g3["niveles"]["n1"]["fragmento"])
 
+    # HUD del nivel completado (demo E1): con el diálogo abierto, el HUD conserva las pistas del nivel 1 (1, 90 pts);
+    # al pulsar «Ir al siguiente nivel» se reinicia para el nivel 2. Lo guardado ya apunta al nivel 2 sin pistas.
+    hud_dialogo = (pg.inner_text("#hud-pistas"), pg.inner_text("#btn-pistas"))
+    pg.click("#dl-botones button >> text=Ir al siguiente nivel")
+    pg.wait_for_selector("#nivel.activa")
+    hud_siguiente = (pg.inner_text("#hud-pistas"), pg.inner_text("#btn-pistas"))
+    registrar("HUD", "El HUD conserva las pistas del nivel completado hasta «Ir al siguiente nivel»; ahí se reinicia",
+              hud_dialogo == ("Pistas usadas: 1 (90 pts posibles)", "Pistas (2)")
+              and hud_siguiente == ("Pistas usadas: 0 (100 pts posibles)", "Pistas (3)")
+              and estado(pg)["nivel"] == "n2" and g3["enCurso"] == {"nivel": "n2", "pistasVistas": []},
+              f"diálogo: {hud_dialogo[0]} · {hud_dialogo[1]} → nivel 2: {hud_siguiente[0]} · {hud_siguiente[1]}")
+
     # CA/CP-016: recargar y volver a intentar el nivel 1 no duplica puntos
     pg.reload()
     pg.click('#recorrido [data-nivel="n1"]')

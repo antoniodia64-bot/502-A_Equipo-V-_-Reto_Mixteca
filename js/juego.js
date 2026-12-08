@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var VERSION_JUEGO = "0.3.0";
+  var VERSION_JUEGO = "0.3.1";
   var C = window.CONTENIDO, R = window.Reglas, G = window.Guardado, D = window.Dibujo;
   var VERSION = "juego " + VERSION_JUEGO + " · contenido " + C.version;
   var IDS = C.niveles.map(function (n) { return n.id; });
@@ -172,13 +172,18 @@
     elegida = null;
     jugador = { x: 70, y: 110 };
     anim = { dir: 1, fase: 0, caminando: false };
+    pistasCompletado = null;
     mostrarPantalla("nivel");
     actualizarHud();
     mensaje("<b>" + nivel.nombre + ".</b> " + nivel.introduccion);
   }
 
+  // Al completar un nivel, progreso.enCurso ya apunta al siguiente; el HUD sigue mostrando las pistas del nivel
+  // recién completado hasta que el jugador pulsa «Ir al siguiente nivel» (solo pantalla: no cambia lo guardado).
+  var pistasCompletado = null;
+
   function actualizarHud() {
-    var n = progreso.enCurso.pistasVistas.length;
+    var n = pistasCompletado !== null ? pistasCompletado : progreso.enCurso.pistasVistas.length;
     $("hud-nivel").textContent = nivel.nombre;
     $("hud-piezas").textContent = "Piezas: " + recogidas.length + "/" + nivel.piezas.length;
     $("hud-pistas").textContent = "Pistas usadas: " + n + " (" + R.puntaje(n) + " pts posibles)";
@@ -382,6 +387,7 @@
     var sig = IDS[indiceNivel(id) + 1];
     progreso.enCurso = { nivel: sig || null, pistasVistas: [] };
     guardarSeguro();
+    pistasCompletado = pistas;
     actualizarHud();
     G.anotar("nivel_resuelto", id + ": " + pn.puntos + " puntos (" + pistas + " pistas); total " + R.total(progreso, IDS));
     G.anotar("fragmento_obtenido", id + ": " + nivel.fragmento + "; guardado en el progreso");

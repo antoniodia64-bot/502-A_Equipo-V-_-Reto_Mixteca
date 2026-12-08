@@ -76,6 +76,7 @@ Para cambiar la carpeta, usa `-Destino "C:\ruta\carpeta"`. Si la carpeta ya exis
 
 ## Versiones
 
+- **Juego 0.3.1 · contenido 1.1.** Corrección visual: al completar un nivel, el HUD conserva las pistas usadas en ese nivel (por ejemplo «Pistas usadas: 1 (90 pts posibles)») mientras se muestra «¡Recuperaste un fragmento!». Se reinicia al pulsar «Ir al siguiente nivel». No cambian reglas, puntajes ni lo que se guarda. `tests/e2e.py` tiene una comprobación nueva para esto (prueba «HUD»).
 - **Juego 0.3.0 · contenido 1.1** (FUE-018).
   - **Nuevo diseño visual inspirado en los códices mixtecos**, dibujado con canvas y CSS, sin imágenes externas (RES-003): colores planos, contornos negros gruesos y grecas.
   - Cada escenario tiene cielo y una franja de horizonte con cerros que siguen el signo de cerro de los códices, además de ambiente propio de cada lugar: río y vegetación en Apoala, cerros y piedras en Tilantongo, arquitectura y tierra en Yanhuitlán (tono ocre).
