@@ -24,16 +24,16 @@ También: niveles 2 y 3 jugables, un fragmento por nivel y pantalla final con la
 
 ## Rendimiento (REN-001 y REN-002)
 
-> Estas cifras son de la **versión 0.2.0**. La medición se repetirá cuando la versión 0.3.0 esté publicada en GitHub Pages, para que la demo y las mediciones correspondan a la misma versión.
-
-Medido sobre la versión 0.2.0 publicada en GitHub Pages, con Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11), Wi-Fi de casa y conectada a corriente. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
+Medido el 2026-12-07 sobre la **versión 0.3.0** publicada en GitHub Pages (la misma de la demo), con Google Chrome 158 en una laptop Lenovo (Intel Core i7-1185G7, 31.7 GB de RAM, Windows 11). La conexión fue el Wi-Fi de casa y la laptop estaba conectada a corriente. Los resultados valen solo para ese entorno (PEN-012). Detalle completo en [`tests/resultados_rendimiento/resultados.md`](tests/resultados_rendimiento/resultados.md).
 
 | Requisito | Meta | Medido (5 ejecuciones) | Cumple |
 | --- | --- | --- | --- |
-| REN-001 · Carga inicial (CA/CP-022) | ≤ 10 s cada carga | 0.36 · 0.18 · 0.19 · 0.18 · 0.18 s | Sí |
-| REN-002 · Interacciones del nivel 1 (CA/CP-023) | ≤ 1 s cada interacción | Máximo por ejecución: 529 · 530 · 531 · 520 · 546 ms | Sí |
+| REN-001 · Carga inicial (CA/CP-022) | ≤ 10 s cada carga | 0.86 · 0.26 · 0.34 · 0.52 · 0.42 s | Sí |
+| REN-002 · Interacciones del nivel 1 (CA/CP-023) | ≤ 1 s cada interacción | Máximo por ejecución: 544 · 544 · 546 · 545 · 529 ms | Sí |
 
-El máximo de REN-002 es siempre el aviso de nivel completado, que el juego muestra tras una pausa fija de 500 ms; la respuesta inmediata al comprobar («¡Correcto!») tarda unos 30 ms.
+El máximo de REN-002 es siempre el aviso de nivel completado, que el juego muestra después de una pausa fija de 500 ms. La respuesta inmediata al comprobar («¡Correcto!») tarda de 27 a 29 ms.
+
+En la versión 0.2.0 los tiempos fueron de 0.18 a 0.36 s en la carga y de 520 a 546 ms en las interacciones; las dos versiones cumplen las metas con amplitud.
 
 Para repetir la medición (requiere Google Chrome instalado y la versión ya publicada en GitHub Pages):
 

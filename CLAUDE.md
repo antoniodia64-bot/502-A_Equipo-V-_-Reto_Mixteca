@@ -13,7 +13,7 @@ Tres niveles consecutivos: n1 Apoala, n2 Tilantongo, n3 Yanhuitlán. En cada uno
 y resuelve un acertijo para obtener un fragmento de una misma lámina. La pantalla final reúne los 3 fragmentos y
 reconstruye la lámina (recreación ficticia, se avisa en pantalla).
 
-Versión actual: **juego 0.3.0 · contenido 1.1** (local; la publicada sigue siendo 0.2.0 hasta que el equipo haga push). Publicado en GitHub Pages:
+Versión actual: **juego 0.3.0 · contenido 1.1** (publicada). Publicado en GitHub Pages:
 https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 
 ## Decisión técnica (CAM-017, aprobada por el cliente en FUE-017)
@@ -105,20 +105,25 @@ python tests/rendimiento.py --conexion "Wi-Fi de casa"   # 5 cargas (REN-001) y 
     inmediata («¡Correcto!») tarda 28–31 ms; sin esa pausa, el máximo de cada ejecución fue de 31 a 35 ms.
   - Valen solo para ese entorno; no generalizar.
 
-## Hecho en v0.3.0 (FUE-018, sin commit todavía)
+## Hecho en v0.3.0 (FUE-018)
 
 - Rediseño visual estilo códice (`js/dibujo.js`, `css/estilo.css`). No cambian reglas, flujo, ids del DOM, textos que
   revisan las pruebas ni `window.RetoMixteca`. La pantalla final dice «RECREACIÓN FICTICIA» en la lámina y en un aviso.
 - E4: el encabezado muestra la versión del contenido; `herramientas/preparar_demo.ps1` crea la copia de demostración.
 - E5: tras un rechazo o al reabrir, el editor recupera la última versión válida guardada con su número. Si cambió el
   contenido publicado (`base` distinta), no la carga y muestra un aviso.
+- **REN-001 y REN-002 medidos en v0.3.0 publicada** (2026-12-07, `tests/resultados_rendimiento/`), mismo entorno que en
+  v0.2.0: Chrome 158, Lenovo i7-1185G7, Wi-Fi de casa, conectada a corriente (PEN-012). Ambos **cumplen**:
+  - REN-001 (meta ≤ 10 s): 0.86 / 0.26 / 0.34 / 0.52 / 0.42 s.
+  - REN-002 (meta ≤ 1 s): máximo por ejecución 544 / 544 / 546 / 545 / 529 ms, siempre el aviso de nivel completado
+    (incluye la pausa fija de 500 ms). «¡Correcto!» tarda 27–29 ms. Sin esa pausa, el máximo fue de 31 a 36 ms en las
+    ejecuciones 1–4; en la 5, una colocación de pieza tardó 163 ms (caso aislado, dentro de la meta).
+  - Las cifras de v0.2.0 de arriba quedan como historial; la medición vigente es la de v0.3.0.
 
 ## Siguiente pendiente
 
-1. Cuando el equipo haga commit y push de 0.3.0 y GitHub Pages la muestre, **volver a ejecutar `tests/rendimiento.py`**
-   para que la demo y las mediciones de REN-001 y REN-002 sean de la misma versión, y actualizar README y esta guía.
-
-Al cambiar el juego, sube `VERSION_JUEGO` y anótalo en el README.
+Nada pendiente de FUE-018. Al cambiar el juego, sube `VERSION_JUEGO`, anótalo en el README y, si se publica una
+versión nueva para la demo, vuelve a ejecutar `tests/rendimiento.py` sobre ella.
 
 ## Forma de trabajar
 
