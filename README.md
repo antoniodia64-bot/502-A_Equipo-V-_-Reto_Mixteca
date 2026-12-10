@@ -114,6 +114,16 @@ Para cambiar la carpeta, usa `-Destino "C:\ruta\carpeta"`. Si la carpeta ya exis
 - **Cambio en una prueba existente:** `tests/e2e.py` ya no busca el texto fijo «0.1.1». Ahora comprueba que la versión en pantalla tenga la forma «v0.x.y · contenido x.y» y que sus números sean los de `RetoMixteca.version`, para que la prueba no tenga que cambiar en cada versión.
 - **Juego 0.1.1 · contenido 1.0.** Versión de la prueba CA/CP-021 aceptada por el cliente (`docs/`).
 
+## Entregas
+
+Documentos entregados por el Equipo V, en `docs/entregas/`:
+
+1. [Segundo parcial](docs/entregas/502_A_5_01_Segundo_parcial.pdf) (`502_A_5_01_Segundo_parcial.pdf`)
+2. [Construir y validar](docs/entregas/502_A_5_02_Construir_y_validar.pdf) (`502_A_5_02_Construir_y_validar.pdf`)
+3. [Entregar y demostrar](docs/entregas/502_A_5_03_Entregar_y_demostrar.pdf) (`502_A_5_03_Entregar_y_demostrar.pdf`)
+
+La versión entregada del juego es la etiqueta `v0.4.0` (juego 0.4.0 · contenido 1.1).
+
 ## Estructura
 
 | Archivo | Contenido |
@@ -137,6 +147,7 @@ Para cambiar la carpeta, usa `-Destino "C:\ruta\carpeta"`. Si la carpeta ya exis
 | `tests/rendimiento.py` | Medición de REN-001 y REN-002 en Google Chrome sobre el juego publicado: `python tests/rendimiento.py --conexion "…"` |
 | `tests/resultados_rendimiento/` | Entorno de prueba, tablas meta / medido / cumple y datos en JSON de la última medición |
 | `_config.yml` | Configuración de GitHub Pages: excluye `editor/` |
+| `docs/entregas/` | Documentos PDF de las tres entregas |
 
 ## Decisión técnica
 

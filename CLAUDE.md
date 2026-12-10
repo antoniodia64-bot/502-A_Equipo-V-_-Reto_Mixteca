@@ -46,6 +46,7 @@ https://antoniodia64-bot.github.io/502-A_Equipo-V-_-Reto_Mixteca/
 | `tests/rendimiento.py` | Medición de REN-001 y REN-002 (CA/CP-022 y 023) con Google Chrome sobre el juego publicado en GitHub Pages |
 | `tests/resultados_rendimiento/` | Entorno (PEN-012), tablas meta/medido/cumple (`resultados.md`) y todos los valores (`datos.json`) |
 | `docs/` | Registro de la prueba CA/CP-021 aceptada por el cliente. **No modificar** |
+| `docs/entregas/` | PDF de las tres entregas (`502_A_5_01_Segundo_parcial.pdf`, `502_A_5_02_Construir_y_validar.pdf`, `502_A_5_03_Entregar_y_demostrar.pdf`), enlazados en la sección «Entregas» del README |
 
 API de prueba expuesta: `window.RetoMixteca = { version, estado(), prueba: { posicion(), irA(destino) } }`.
 
